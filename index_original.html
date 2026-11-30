@@ -1668,8 +1668,6 @@ function renderRecursos(divId, progName, nivel){
     var targets=prefixes.map(function(p){return _normRec(p+progName);});
     targets.push(normProg);
     var imgs=_galData.filter(function(img){
-      // Excluir archivos sin extensión que estén en Catalogo Programas (son Docs/Slides nativos sin acceso público)
-      if(/^Catalogo Programas\//i.test(img.path) && !/\.[a-z0-9]{2,5}$/i.test(img.name)) return false;
       var parts=img.path.split('/');
       var pathNorm=parts.map(_normRec);
       // si hay carpeta de tipo definida, el path debe contenerla
