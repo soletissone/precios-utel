@@ -15,7 +15,17 @@ body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-
 .le{font-size:12px;color:var(--hot);margin-top:10px;min-height:18px}
 .la{font-size:11px;color:var(--mu);margin-top:4px}
 #app{display:none}
-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+/* Header común de las calculadoras internacionales (pantalla de clave, menú y calculadora) */
+.hdr{background:linear-gradient(135deg,#0a2010 0%,#0d3515 60%,#0f4a1a 100%);border-bottom:2px solid rgba(6,186,6,.25);box-shadow:0 2px 16px rgba(0,0,0,.35);padding:12px 24px;display:flex;align-items:center;gap:18px;min-height:84px;color:#fff;position:sticky;top:0;z-index:10}
+.hdr-logo svg{height:40px;width:auto;display:block}
+.hdr-sep{width:1px;height:46px;background:rgba(255,255,255,.2);flex-shrink:0}
+.hdr-flag svg{width:60px;height:40px;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.3)}
+.hdr-pais{min-width:0}
+.hdr-pais small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6ee87a}
+.hdr-pais strong{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hdr .out{font-size:12px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none}
+@media(max-width:600px){.hdr{gap:12px;padding:10px 16px;flex-wrap:wrap}.hdr-logo svg{height:28px}.hdr-sep{display:none}.hdr-flag svg{width:45px;height:30px}.hdr-pais strong{font-size:22px}}
 .logo{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--ac);text-transform:uppercase}
 .ht{font-size:14px;font-weight:500}
 .out{font-size:12px;color:var(--mu);background:none;border:1px solid var(--bd);border-radius:6px;padding:5px 12px;cursor:pointer}
@@ -91,10 +101,15 @@ td{padding:9px 14px;vertical-align:middle}
 </div>
 
 <div id="app">
-  <header>
-    <div class="logo">UTEL · __PAIS_NOMBRE__</div>
-    <div class="ht">Calculadora de Precios</div>
-    <button class="out" onclick="logout()">Salir</button>
+  <header class="hdr">
+    <div class="hdr-logo">__UTEL_LOGO__</div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-flag">__PAIS_BANDERA__</div>
+    <div class="hdr-pais"><small>Calculadora de precios</small><strong>__PAIS_NOMBRE__</strong></div>
+    <div class="hdr-right">
+      <a class="out" href="../">Países</a>
+      <button class="out" onclick="logout()">Salir</button>
+    </div>
   </header>
   <div class="main">
     <div class="filters">
@@ -174,14 +189,22 @@ function tryLogin(){
     g('pi').value='';
   }
 }
-function logout(){localStorage.removeItem('ok');g('app').style.display='none';g('ls').style.display='flex';g('pi').value='';}
-window.addEventListener('load',function(){
+function logout(){
+  // Versión cifrada: la clave se pidió antes de descifrar; salir = volver a la pantalla de clave.
+  if(PWD===null){ location.reload(); return; }
+  localStorage.removeItem('ok');g('app').style.display='none';g('ls').style.display='flex';g('pi').value='';
+}
+function boot(){
+  if(PWD===null){ g('ls').style.display='none'; g('app').style.display='block'; init(); return; }
   var _storedBuild=localStorage.getItem('build');
   if(_storedBuild!==BUILD){localStorage.setItem('build', BUILD); localStorage.removeItem('ok');}
   var _ok=parseInt(localStorage.getItem('ok')||'0');
   if(_ok && Date.now()<_ok){g('ls').style.display='none';g('app').style.display='block';init();}
   else {g('ls').style.display='flex';g('app').style.display='none';}
-});
+}
+// La versión cifrada se escribe con document.write después de cargar la página,
+// así que puede que el evento load ya haya pasado.
+if(document.readyState==='complete'){ setTimeout(boot,0); } else { window.addEventListener('load', boot); }
 function g(id){return document.getElementById(id)}
 
 /* ==================== DATOS (solo de este país) ==================== */

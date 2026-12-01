@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Calculadora de Precios — UTEL __PAIS_NOMBRE__</title>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--accent:#1c2d1a;--accent2:#06ba06;--fg:#1c2d1a;--muted:#6b7280;--border:#e2e8f0;--err:#dc2626;--shadow:0 4px 24px rgba(0,0,0,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);min-height:100vh;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column}
+  /* Header común de las calculadoras internacionales (pantalla de clave, menú y calculadora) */
+  .hdr{background:linear-gradient(135deg,#0a2010 0%,#0d3515 60%,#0f4a1a 100%);border-bottom:2px solid rgba(6,186,6,.25);box-shadow:0 2px 16px rgba(0,0,0,.35);padding:12px 24px;display:flex;align-items:center;gap:18px;min-height:84px;color:#fff}
+  .hdr-logo svg{height:40px;width:auto;display:block}
+  .hdr-sep{width:1px;height:46px;background:rgba(255,255,255,.2);flex-shrink:0}
+  .hdr-flag svg{width:60px;height:40px;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.3)}
+  .hdr-pais{min-width:0}
+  .hdr-pais small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6ee87a}
+  .hdr-pais strong{display:block;font-size:30px;font-weight:800;line-height:1.1}
+  .hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .hdr .out{font-size:12px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none}
+  @media(max-width:600px){.hdr{gap:12px;padding:10px 16px;flex-wrap:wrap}.hdr-logo svg{height:28px}.hdr-sep{display:none}.hdr-flag svg{width:45px;height:30px}.hdr-pais strong{font-size:22px}}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06);padding:36px 32px 30px;width:100%;max-width:380px}
+  h1{font-size:20px;font-weight:700;color:var(--fg);margin-bottom:6px}
+  .sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--fg);margin-bottom:6px}
+  .input-wrap{position:relative;margin-bottom:20px}
+  input{width:100%;padding:11px 64px 11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;color:var(--fg);outline:none}
+  input:focus{border-color:var(--accent2)}
+  .eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:12px;padding:4px}
+  .btn{width:100%;padding:12px;background:var(--accent2);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn:hover{opacity:.88}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err-msg{color:var(--err);font-size:13px;margin-top:10px;display:none;text-align:center}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-logo">__UTEL_LOGO__</div>
+  <div class="hdr-sep"></div>
+  <div class="hdr-flag">__PAIS_BANDERA__</div>
+  <div class="hdr-pais"><small>Calculadora de precios</small><strong>__PAIS_NOMBRE__</strong></div>
+  <div class="hdr-right"><a class="out" href="../">Países</a></div>
+</header>
+<main>
+  <div class="card">
+    <h1>Acceso restringido</h1>
+    <p class="sub">Ingresá la clave de __PAIS_NOMBRE__ para continuar.</p>
+    <label for="pwd">Clave</label>
+    <div class="input-wrap">
+      <input type="password" id="pwd" autocomplete="current-password" autofocus>
+      <button class="eye" id="eyeBtn" type="button">Ver</button>
+    </div>
+    <button class="btn" id="loginBtn"><span id="btnTxt">Ingresar</span><span class="spinner" id="spinner"></span></button>
+    <div class="err-msg" id="errMsg">Clave incorrecta. Intentá de nuevo.</div>
+  </div>
+</main>
+<script>
+// Mismo esquema que la calculadora de México: AES-GCM con clave derivada por PBKDF2.
+var ITERATIONS = 200000, BLOB_PATH = 'app.enc';
+var $ = function(id){ return document.getElementById(id); };
+$('eyeBtn').onclick = function(){ var el=$('pwd'); var v=el.type==='password'; el.type=v?'text':'password'; this.textContent=v?'Ocultar':'Ver'; };
+$('pwd').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+$('loginBtn').onclick = doLogin;
+async function doLogin(){
+  var pwd = $('pwd').value.trim();
+  if(!pwd) return;
+  $('loginBtn').disabled = true; $('btnTxt').textContent = 'Abriendo…';
+  $('spinner').style.display = 'inline-block'; $('errMsg').style.display = 'none';
+  try{
+    var resp = await fetch(BLOB_PATH + '?v=' + Date.now());
+    if(!resp.ok) throw new Error('No se pudo cargar la calculadora.');
+    var raw = Uint8Array.from(atob((await resp.text()).trim()), function(c){ return c.charCodeAt(0); });
+    var salt = raw.slice(0,16), iv = raw.slice(16,28), cipher = raw.slice(28);
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:ITERATIONS, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    var html;
+    try{ html = new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, key, cipher)); }
+    catch(e){ throw new Error('WRONG_PASSWORD'); }
+    document.open(); document.write(html); document.close();
+  }catch(err){
+    $('loginBtn').disabled = false; $('btnTxt').textContent = 'Ingresar';
+    $('spinner').style.display = 'none'; $('errMsg').style.display = 'block';
+    $('errMsg').textContent = err.message === 'WRONG_PASSWORD' ? 'Clave incorrecta. Intentá de nuevo.' : 'No se pudo abrir la calculadora. Recargá la página.';
+    $('pwd').select();
+  }
+}
+</script>
+</body>
+</html>

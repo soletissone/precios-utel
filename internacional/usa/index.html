@@ -1,783 +1,94 @@
-<title>Calculadora de Precios UTEL — Estados Unidos</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Calculadora de Precios — UTEL Estados Unidos</title>
 <style>
-:root{--bg:#f4f5f7;--sf:#fff;--s2:#f0f1f4;--bd:rgba(0,0,0,.09);--ac:#06ba06;--ac2:#1c2d1a;--tx:#1c2d1a;--mu:#6b7280;--hot:#dc2626;--warm:#d97706;--cold:#2563eb;--gr:#06ba06;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
-#ls{min-height:100vh;display:flex;align-items:center;justify-content:center}
-.lb{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:48px 40px;width:100%;max-width:360px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.07)}
-.ll{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--ac);text-transform:uppercase;margin-bottom:8px}
-.lt{font-size:22px;font-weight:600;margin-bottom:4px}
-.ls2{font-size:13px;color:var(--mu);margin-bottom:32px}
-.lb input{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;font-size:15px;color:var(--tx);outline:none;margin-bottom:12px;letter-spacing:.15em;text-align:center}
-.lb input:focus{border-color:var(--ac)}
-.lb button{width:100%;background:var(--ac);color:#fff;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}
-.lb button:hover{opacity:.88}
-.le{font-size:12px;color:var(--hot);margin-top:10px;min-height:18px}
-.la{font-size:11px;color:var(--mu);margin-top:4px}
-#app{display:none}
-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--ac);text-transform:uppercase}
-.ht{font-size:14px;font-weight:500}
-.out{font-size:12px;color:var(--mu);background:none;border:1px solid var(--bd);border-radius:6px;padding:5px 12px;cursor:pointer}
-.main{padding:24px;max-width:980px;margin:0 auto}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
-.fg label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:5px}
-.fg select{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx);outline:none;cursor:pointer}
-.fg select:focus{border-color:var(--ac)}
-.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--bd);margin-bottom:10px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
-thead th{background:var(--s2);padding:10px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);border-bottom:1px solid var(--bd)}
-tbody tr{border-bottom:1px solid var(--bd)}
-tbody tr:last-child{border-bottom:none}
-tbody tr:hover{background:#f8f8fb}
-td{padding:9px 14px;vertical-align:middle}
-.tm{color:var(--mu);font-size:12px}
-.tp{font-weight:600;font-size:15px;color:var(--ac2)}
-.tp-acc{font-weight:600;font-size:15px;color:var(--gr)}
-.tc{font-size:11px;color:var(--mu);font-family:monospace}
-.bi{font-size:12px;color:var(--mu);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px}
-.bi strong{color:var(--tx)}
-.acc-section{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-.acc-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:12px}
-.acc-group{margin-bottom:12px}
-.acc-group:last-child{margin-bottom:0}
-.acc-group-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:6px;opacity:.7}
-.acc-chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:8px;border:1.5px solid var(--bd);background:var(--s2);font-size:12px;user-select:none}
-.chip.included{border-color:#06ba06;background:rgba(6,186,6,.08);color:#166534;cursor:default}
-.chip.selected{border-color:var(--ac);background:#edfcd8;color:var(--ac2);cursor:pointer}
-.chip.clickable{cursor:pointer}
-.chip.clickable:hover{border-color:var(--ac);background:#edfcd8}
-.chip.blocked{opacity:.45;cursor:not-allowed}
-.chip-check{width:15px;height:15px;border-radius:4px;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
-.chip.included .chip-check,.chip.selected .chip-check{background:currentColor}
-.chip.included .chip-check::after{content:"✓";color:#fff;font-size:9px}
-.chip.selected .chip-check::after{content:"✓";color:#fff;font-size:9px}
-.chip.blocked .chip-check::after{content:"✕";font-size:9px}
-.chip-name{font-weight:500}
-.chip-price{font-size:11px;opacity:.7}
-.total-section{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-.total-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:10px}
-.total-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
-.total-row.base{color:var(--tx)}
-.total-row.acc-line{color:var(--mu)}
-.total-row.final{border-top:1px solid var(--bd);padding-top:8px;margin-top:4px;font-weight:700;font-size:16px;color:var(--ac2)}
-.wm{text-align:center;margin-top:32px;font-size:11px;color:rgba(0,0,0,.15);letter-spacing:.1em}
-.dl-btn{display:flex;align-items:center;gap:6px;background:var(--ac);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;margin-bottom:14px;transition:opacity .15s}
-.dl-btn:hover{opacity:.88}
-.ss-wrap{position:relative}
-.ss-input{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 28px 8px 10px;font-size:13px;color:var(--tx);outline:none;cursor:text;box-sizing:border-box}
-.ss-input:focus{border-color:var(--ac)}
-.ss-arrow{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:10px;cursor:pointer;user-select:none}
-.ss-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--sf);border:1px solid var(--bd);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:100;max-height:220px;overflow-y:auto;display:none}
-.ss-dropdown.open{display:block}
-.ss-option{padding:8px 12px;font-size:13px;cursor:pointer;color:var(--tx)}
-.ss-option:hover,.ss-option.active{background:var(--s2)}
-.ss-option.selected{color:var(--ac);font-weight:500}
-.ss-empty{padding:8px 12px;font-size:12px;color:var(--mu);font-style:italic}
-.notice{font-size:12px;color:var(--mu);background:var(--sf);border:1px dashed var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-style:italic}
-@media print{body{background:#fff!important}header,.dl-btn{display:none!important}}
+  :root{--bg:#f4f5f7;--card:#fff;--accent:#1c2d1a;--accent2:#06ba06;--fg:#1c2d1a;--muted:#6b7280;--border:#e2e8f0;--err:#dc2626;--shadow:0 4px 24px rgba(0,0,0,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);min-height:100vh;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column}
+  /* Header común de las calculadoras internacionales (pantalla de clave, menú y calculadora) */
+  .hdr{background:linear-gradient(135deg,#0a2010 0%,#0d3515 60%,#0f4a1a 100%);border-bottom:2px solid rgba(6,186,6,.25);box-shadow:0 2px 16px rgba(0,0,0,.35);padding:12px 24px;display:flex;align-items:center;gap:18px;min-height:84px;color:#fff}
+  .hdr-logo svg{height:40px;width:auto;display:block}
+  .hdr-sep{width:1px;height:46px;background:rgba(255,255,255,.2);flex-shrink:0}
+  .hdr-flag svg{width:60px;height:40px;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.3)}
+  .hdr-pais{min-width:0}
+  .hdr-pais small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6ee87a}
+  .hdr-pais strong{display:block;font-size:30px;font-weight:800;line-height:1.1}
+  .hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .hdr .out{font-size:12px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none}
+  @media(max-width:600px){.hdr{gap:12px;padding:10px 16px;flex-wrap:wrap}.hdr-logo svg{height:28px}.hdr-sep{display:none}.hdr-flag svg{width:45px;height:30px}.hdr-pais strong{font-size:22px}}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06);padding:36px 32px 30px;width:100%;max-width:380px}
+  h1{font-size:20px;font-weight:700;color:var(--fg);margin-bottom:6px}
+  .sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--fg);margin-bottom:6px}
+  .input-wrap{position:relative;margin-bottom:20px}
+  input{width:100%;padding:11px 64px 11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;color:var(--fg);outline:none}
+  input:focus{border-color:var(--accent2)}
+  .eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:12px;padding:4px}
+  .btn{width:100%;padding:12px;background:var(--accent2);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn:hover{opacity:.88}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err-msg{color:var(--err);font-size:13px;margin-top:10px;display:none;text-align:center}
 </style>
-<div id="ls">
-  <div class="lb">
-    <div class="ll">UTEL</div>
-    <div class="lt">Calculadora Internacional</div>
-    <div class="ls2">Estados Unidos</div>
-    <input type="password" id="pi" placeholder="Contraseña" autocomplete="off" onkeydown="if(event.key==='Enter')tryLogin()">
-    <button onclick="tryLogin()">Ingresar</button>
-    <div class="le" id="em"></div>
-    <div class="la" id="am"></div>
-  </div>
-</div>
-
-<div id="app">
-  <header>
-    <div class="logo">UTEL · Estados Unidos</div>
-    <div class="ht">Calculadora de Precios</div>
-    <button class="out" onclick="logout()">Salir</button>
-  </header>
-  <div class="main">
-    <div class="filters">
-      <div class="fg">
-        <label>Carrera</label>
-        <select id="selCarrera" onchange="onCarreraChange()"></select>
-      </div>
-      <div class="fg">
-        <label>Jornada</label>
-        <select id="selJornada" onchange="onJornadaChange()"></select>
-      </div>
-      <div class="fg">
-        <label>Antigüedad del lead</label>
-        <select id="selAntig" onchange="onAntigChange()"></select>
-      </div>
-      <div class="fg">
-        <label>Fecha de inicio</label>
-        <select id="selInicio" onchange="onInicioChange()"></select>
-      </div>
-      <div class="fg" id="fgEqusa" style="display:none">
-        <label>¿Con equivalencia de título en USA?</label>
-        <select id="selEqusa" onchange="onEqusaChange()">
-          <option value="false">No</option>
-          <option value="true">Sí</option>
-        </select>
-      </div>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-logo"><svg height="40" style="width:auto;display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056.63 416.2"><path fill="#ffffff" d="M205.62,0V160.83h0v25.84h0c0,2.13-.11,4.23-.3,6.32h0c-1.16,12.87-5.88,25.04-13.62,35.45-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.1,20.8-49.82,20.82h-.02c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45h0c-.19-2.09-.3-4.19-.3-6.31h0v-25.85h0V0H0V186.65c0,2.13,.06,4.24,.16,6.34,1.1,23.48,8.28,45.43,19.97,64.33,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14,25.85,0,50.06-7.39,70.64-20.14,10.36-6.42,19.76-14.23,28.03-23.11,6.03-6.48,11.48-13.52,16.16-21.09,11.7-18.9,18.87-40.85,19.97-64.33,.1-2.1,.16-4.22,.16-6.34V0h-64.33Z"/><path fill="#ffffff" d="M790.81,128.66h0c-1.1-23.48-8.28-45.43-19.98-64.33-4.68-7.57-10.13-14.6-16.16-21.09-8.26-8.88-17.67-16.69-28.03-23.11C706.06,7.41,681.81,0,655.97,0h-.04c-25.85,0-50.06,7.39-70.64,20.14-10.36,6.41-19.76,14.23-28.03,23.11-6.03,6.48-11.48,13.52-16.16,21.09-11.7,18.9-18.87,40.85-19.98,64.33h0c-.1,2.1-.16,4.22-.16,6.34v51.65c0,2,.06,3.98,.15,5.96h0l.02,.36v.05l.02,.31h0c1.15,23.35,8.31,45.19,19.95,63.99,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14h.07c25.83,0,50.02-7.38,70.59-20.1,10.36-6.41,19.82-14.26,28.08-23.14l-17.7-21.09-10.38-12.36-13.87-16.52c-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.11,20.8-49.82,20.82h-.09c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45h205.23c.1-2.1,.16-4.2,.16-6.32v-51.68c0-2.12-.06-4.23-.16-6.33Zm-134.88,32.21v-.09l.04,.04-.04,.04Zm17.51-32.21h-87.85c1.16-12.87,5.88-25.04,13.62-35.45,2.09-2.82,4.36-5.53,6.9-8.07,13.42-13.42,31.11-20.81,49.83-20.82h.04c18.73,0,36.44,7.39,49.86,20.82,2.53,2.53,4.8,5.25,6.9,8.07,7.74,10.41,12.46,22.58,13.62,35.45h-52.91Z"/><path fill="#ffffff" d="M1038.92,257.32l-10.33-12.3-13.92-16.58c-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.11,20.8-49.82,20.82h-.09c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45h0c-.19-2.09-.3-4.19-.3-6.31h0V0h-64.33V186.65c0,2.13,.06,4.24,.16,6.34,1.1,23.48,8.28,45.43,19.97,64.33,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14h.07c20.24,0,39.46-4.55,56.73-12.63,4.78-2.23,9.46-4.75,13.92-7.51,10.36-6.41,19.76-14.23,28.03-23.11l-17.7-21.09Z"/><path fill="#ffffff" d="M198,380.58c0,9.8-3.08,18.19-9.25,25.17-6.16,6.97-13.58,10.46-22.25,10.46s-16.09-3.49-22.25-10.46c-6.16-6.97-9.25-15.36-9.25-25.17v-28.66h11.17v28.66c0,6.32,2.02,11.76,5.97,16.23,3.95,4.47,8.76,6.75,14.35,6.75s10.4-2.29,14.35-6.75c3.95-4.47,5.97-9.91,5.97-16.23v-28.66h11.17v28.66Z"/><path fill="#ffffff" d="M233.56,372.63v43.58h-11.17v-64.28h7.9l41.7,43.58v-43.58h11.17v64.28h-7.8l-41.8-43.58Z"/><path fill="#ffffff" d="M318.95,351.93v64.28h-11.17v-64.28h11.17Z"/><path fill="#ffffff" d="M372.84,396.7l22.06-44.78h12.9l-31.59,64.28h-6.65l-31.69-64.28h12.91l22.06,44.78Z"/><path fill="#ffffff" d="M477.88,403.57v12.64h-51.15v-64.28h51.15v12.64h-39.97v13.18h31.3v12.64h-31.3v13.18h39.97Z"/><path fill="#ffffff" d="M513.67,393.65v22.55h-11.17v-64.28h38.72c5.11,0,9.53,2.07,13.1,6.1,3.56,4.03,5.39,9.04,5.39,14.82,0,9.48-5.59,17.43-13.39,20.05l16.18,23.31h-14.26l-15.6-22.55h-18.97Zm0-29.09v16.45h27.55c4.14,0,7.32-3.49,7.32-8.17s-3.18-8.28-7.32-8.28h-27.55Z"/><path fill="#ffffff" d="M630.07,413.37c-5.88,1.85-11.75,2.83-17.53,2.83-3.18,0-6.93-.44-11.17-1.42-4.14-.98-10.79-2.94-19.94-5.99l3.18-12.09c10.98,3.6,19.74,5.67,26.29,6.21,6.55,.55,11.85,0,15.99-1.75,2.6-.76,4.33-2.62,4.33-4.25,0-1.75-1.73-3.6-4.53-4.47-2.31-.55-7.51-1.31-15.7-2.07-8.19-.76-14.45-2.29-18.78-4.36-5.78-2.95-9.44-8.61-9.44-15.04,0-7.3,4.82-13.51,11.85-16.02,11.27-4.25,24.75-3.71,44.11,2.72l-3.28,12.09c-16.85-5.77-29.09-6.21-37.66-2.72-2.41,.87-3.85,2.51-3.85,3.92,0,1.31,.96,2.51,2.79,3.49,3.76,1.85,9.44,3.05,17.05,3.7,7.7,.65,12.9,1.31,15.6,2.07,7.71,2.18,12.91,8.82,12.91,16.67,0,7.41-4.91,13.95-12.23,16.45Z"/><path fill="#ffffff" d="M678.26,351.93v64.28h-11.17v-64.28h11.17Z"/><path fill="#ffffff" d="M702.87,416.2v-64.28h30.24c7.9,0,14.64,3.16,20.13,9.48,5.49,6.21,8.28,13.84,8.28,22.66s-2.79,16.45-8.28,22.77c-5.49,6.21-12.24,9.37-20.13,9.37h-30.24Zm11.17-51.64v39h19.07c4.72,0,8.76-1.85,12.14-5.66,3.37-3.82,5.1-8.5,5.1-13.84s-1.73-9.92-5.1-13.73c-3.37-3.81-7.42-5.77-12.14-5.77h-19.07Z"/><path fill="#ffffff" d="M826.02,397.57h-31.69l-10.02,18.63h-12.62l34.67-64.28h7.61l34.67,64.28h-12.62l-10.02-18.63Zm-6.55-12.2l-9.25-17.11-9.25,17.11h18.49Z"/><path fill="#ffffff" d="M862.38,416.2v-64.28h30.24c7.9,0,14.64,3.16,20.13,9.48,5.49,6.21,8.28,13.84,8.28,22.66s-2.79,16.45-8.28,22.77c-5.49,6.21-12.24,9.37-20.13,9.37h-30.24Zm11.17-51.64v39h19.07c4.72,0,8.76-1.85,12.14-5.66,3.37-3.82,5.1-8.5,5.1-13.84s-1.73-9.92-5.1-13.73c-3.37-3.81-7.42-5.77-12.14-5.77h-19.07Z"/><path fill="#ffffff" d="M512.9,273.07c-1.85-2.99-3.6-6.04-5.26-9.14-5.98-11.23-10.66-23.21-13.9-35.46l-.02-.03c-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.11,20.8-49.82,20.82h-.09c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45-.19-2.09-.3-4.2-.3-6.32v-25.84h0v-32.17h104.9l-.03-64.33h-104.87V0h-64.33V186.65c0,2.13,.06,4.24,.16,6.34,1.1,23.48,8.28,45.43,19.97,64.33,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14h.07c25.83,0,50.02-7.38,70.59-20.1,5.91-3.66,11.52-7.85,16.77-12.36-4.17-5.21-8.04-10.58-11.47-16.12Z"/></svg></div>
+  <div class="hdr-sep"></div>
+  <div class="hdr-flag"><svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandera"><rect width="30" height="20" fill="#B22234"/><rect y="1.538" width="30" height="1.538" fill="#fff"/><rect y="4.614" width="30" height="1.538" fill="#fff"/><rect y="7.690" width="30" height="1.538" fill="#fff"/><rect y="10.766" width="30" height="1.538" fill="#fff"/><rect y="13.842" width="30" height="1.538" fill="#fff"/><rect y="16.918" width="30" height="1.538" fill="#fff"/><rect width="12" height="10.77" fill="#3C3B6E"/><circle cx="1.5" cy="1.4" r=".45" fill="#fff"/><circle cx="3.8" cy="1.4" r=".45" fill="#fff"/><circle cx="6.0" cy="1.4" r=".45" fill="#fff"/><circle cx="8.2" cy="1.4" r=".45" fill="#fff"/><circle cx="10.5" cy="1.4" r=".45" fill="#fff"/><circle cx="1.5" cy="3.4" r=".45" fill="#fff"/><circle cx="3.8" cy="3.4" r=".45" fill="#fff"/><circle cx="6.0" cy="3.4" r=".45" fill="#fff"/><circle cx="8.2" cy="3.4" r=".45" fill="#fff"/><circle cx="10.5" cy="3.4" r=".45" fill="#fff"/><circle cx="1.5" cy="5.4" r=".45" fill="#fff"/><circle cx="3.8" cy="5.4" r=".45" fill="#fff"/><circle cx="6.0" cy="5.4" r=".45" fill="#fff"/><circle cx="8.2" cy="5.4" r=".45" fill="#fff"/><circle cx="10.5" cy="5.4" r=".45" fill="#fff"/><circle cx="1.5" cy="7.4" r=".45" fill="#fff"/><circle cx="3.8" cy="7.4" r=".45" fill="#fff"/><circle cx="6.0" cy="7.4" r=".45" fill="#fff"/><circle cx="8.2" cy="7.4" r=".45" fill="#fff"/><circle cx="10.5" cy="7.4" r=".45" fill="#fff"/><circle cx="1.5" cy="9.4" r=".45" fill="#fff"/><circle cx="3.8" cy="9.4" r=".45" fill="#fff"/><circle cx="6.0" cy="9.4" r=".45" fill="#fff"/><circle cx="8.2" cy="9.4" r=".45" fill="#fff"/><circle cx="10.5" cy="9.4" r=".45" fill="#fff"/></svg></div>
+  <div class="hdr-pais"><small>Calculadora de precios</small><strong>Estados Unidos</strong></div>
+  <div class="hdr-right"><a class="out" href="../">Países</a></div>
+</header>
+<main>
+  <div class="card">
+    <h1>Acceso restringido</h1>
+    <p class="sub">Ingresá la clave de Estados Unidos para continuar.</p>
+    <label for="pwd">Clave</label>
+    <div class="input-wrap">
+      <input type="password" id="pwd" autocomplete="current-password" autofocus>
+      <button class="eye" id="eyeBtn" type="button">Ver</button>
     </div>
-
-    <div id="resultado" style="display:none">
-      <div class="bi" id="biInfo"></div>
-
-      <button class="dl-btn" onclick="descargarResumen()">⬇ Descargar / Imprimir resumen</button>
-
-      <div class="tw">
-        <table>
-          <thead>
-            <tr><th>Periodo</th><th>Colegiatura</th><th>Accesorios</th><th>Total</th><th>Paquete</th></tr>
-          </thead>
-          <tbody id="tbodyPagos"></tbody>
-        </table>
-      </div>
-
-      <div id="accWrap"></div>
-
-      <div class="total-section" id="totalSection" style="display:none">
-        <div class="total-title">Resumen</div>
-        <div id="totalRows"></div>
-      </div>
-    </div>
-
-    <div id="sinDatos" class="notice" style="display:none">No disponible para esta combinación.</div>
-
-    <div class="wm">UTEL · Estados Unidos</div>
+    <button class="btn" id="loginBtn"><span id="btnTxt">Ingresar</span><span class="spinner" id="spinner"></span></button>
+    <div class="err-msg" id="errMsg">Clave incorrecta. Intentá de nuevo.</div>
   </div>
-</div>
-
+</main>
 <script>
-/* ==================== LOGIN ==================== */
-var PWD='UTELUSA2026*', MAX=5, LK=600000;
-var BUILD='2026070801';
-function ga(){var d=JSON.parse(localStorage.getItem('ua')||'{}');if(d.l&&Date.now()<d.l)return{c:MAX,l:d.l};if(d.l){localStorage.removeItem('ua');return{c:0}}return{c:d.c||0};}
-function rf(){var d=ga(),n=(d.c||0)+1,o={c:n};if(n>=MAX)o.l=Date.now()+LK;localStorage.setItem('ua',JSON.stringify(o));return n;}
-function tryLogin(){
-  var a=ga();
-  if(a.l){g('em').textContent='Bloqueado '+Math.ceil((a.l-Date.now())/60000)+' min.';return}
-  var p=g('pi').value.trim();
-  if(!p)return;
-  if(p===PWD){
-    localStorage.removeItem('ua');
-    localStorage.setItem('ok', Date.now() + 259200000); // 72 horas
-    localStorage.setItem('build', BUILD);
-    g('ls').style.display='none'; g('app').style.display='block'; init();
-  } else {
-    var n=rf(),r=MAX-n;
-    g('em').textContent='Contraseña incorrecta.';
-    g('am').textContent=r>0?r+' intento'+(r>1?'s':'')+' restante'+(r>1?'s':''):'Bloqueado 10 min.';
-    g('pi').value='';
+// Mismo esquema que la calculadora de México: AES-GCM con clave derivada por PBKDF2.
+var ITERATIONS = 200000, BLOB_PATH = 'app.enc';
+var $ = function(id){ return document.getElementById(id); };
+$('eyeBtn').onclick = function(){ var el=$('pwd'); var v=el.type==='password'; el.type=v?'text':'password'; this.textContent=v?'Ocultar':'Ver'; };
+$('pwd').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+$('loginBtn').onclick = doLogin;
+async function doLogin(){
+  var pwd = $('pwd').value.trim();
+  if(!pwd) return;
+  $('loginBtn').disabled = true; $('btnTxt').textContent = 'Abriendo…';
+  $('spinner').style.display = 'inline-block'; $('errMsg').style.display = 'none';
+  try{
+    var resp = await fetch(BLOB_PATH + '?v=' + Date.now());
+    if(!resp.ok) throw new Error('No se pudo cargar la calculadora.');
+    var raw = Uint8Array.from(atob((await resp.text()).trim()), function(c){ return c.charCodeAt(0); });
+    var salt = raw.slice(0,16), iv = raw.slice(16,28), cipher = raw.slice(28);
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:ITERATIONS, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    var html;
+    try{ html = new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, key, cipher)); }
+    catch(e){ throw new Error('WRONG_PASSWORD'); }
+    document.open(); document.write(html); document.close();
+  }catch(err){
+    $('loginBtn').disabled = false; $('btnTxt').textContent = 'Ingresar';
+    $('spinner').style.display = 'none'; $('errMsg').style.display = 'block';
+    $('errMsg').textContent = err.message === 'WRONG_PASSWORD' ? 'Clave incorrecta. Intentá de nuevo.' : 'No se pudo abrir la calculadora. Recargá la página.';
+    $('pwd').select();
   }
-}
-function logout(){localStorage.removeItem('ok');g('app').style.display='none';g('ls').style.display='flex';g('pi').value='';}
-window.addEventListener('load',function(){
-  var _storedBuild=localStorage.getItem('build');
-  if(_storedBuild!==BUILD){localStorage.setItem('build', BUILD); localStorage.removeItem('ok');}
-  var _ok=parseInt(localStorage.getItem('ok')||'0');
-  if(_ok && Date.now()<_ok){g('ls').style.display='none';g('app').style.display='block';init();}
-  else {g('ls').style.display='flex';g('app').style.display='none';}
-});
-function g(id){return document.getElementById(id)}
-
-/* ==================== DATOS (solo de este país) ==================== */
-var PAIS_NOMBRE = 'Estados Unidos';
-var CATALOGO = [{"nombre": "LICENCIATURA EN PEDAGOGÍA", "nivel": "Licenciatura", "tier": "Pricing Bajo", "clave": "UTLLIPPFED"}, {"nombre": "LICENCIATURA EN INGENIERÍA INDUSTRIAL", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIIIFED"}, {"nombre": "LICENCIATURA EN INGENIERÍA EN SISTEMAS COMPUTACIONALES", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIISFED"}, {"nombre": "LICENCIATURA EN CRIMINOLOGÍA Y CRIMINALÍSTICA", "nivel": "Licenciatura", "tier": "Pricing Bajo", "clave": "UTLLICRFED"}, {"nombre": "LICENCIATURA EN DERECHO", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIDDFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAAFED"}, {"nombre": "LICENCIATURA EN INGENIERÍA INDUSTRIAL Y ADMINISTRACIÓN", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIIAFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN DE RECURSOS HUMANOS", "nivel": "Licenciatura", "tier": "Pricing Bajo", "clave": "UTLLIARFED"}, {"nombre": "LICENCIATURA EN CONTADURÍA Y FINANZAS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICFFED"}, {"nombre": "LICENCIATURA EN NEGOCIOS INTERNACIONALES", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLINIFED"}, {"nombre": "LICENCIATURA EN CONTADURÍA PÚBLICA", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICPFED"}, {"nombre": "LICENCIATURA EN PSICOLOGÍA ORGANIZACIONAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIPOFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN DE NEGOCIOS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIANFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN Y FINANZAS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAFFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN DE EMPRESAS TURÍSTICAS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLITUFED"}, {"nombre": "LICENCIATURA EN CIENCIAS POLÍTICAS Y ADMINISTRACIÓN PÚBLICA", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICAFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN DE VENTAS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAVFED"}, {"nombre": "LICENCIATURA EN COMUNICACIÓN", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICCFED"}, {"nombre": "LICENCIATURA EN DESARROLLO SUSTENTABLE Y ECOTURISMO", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIDSFED"}, {"nombre": "LICENCIATURA EN MERCADOTECNIA", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIMMFED"}, {"nombre": "LICENCIATURA EN ADMINISTRACIÓN DE TECNOLOGÍAS DE LA INFORMACIÓN", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIATFED"}, {"nombre": "LICENCIATURA EN ECONOMÍA Y FINANZAS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIEFFED"}, {"nombre": "LICENCIATURA EN DERECHO INTERNACIONAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIDIFED"}, {"nombre": "LICENCIATURA EN DERECHO EMPRESARIAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIDEFED"}, {"nombre": "LICENCIATURA EN TECNOLOGÍA EDUCATIVA", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLITEFED"}, {"nombre": "LICENCIATURA EN COMUNICACIÓN DIGITAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICDFED"}, {"nombre": "LICENCIATURA EN COMUNICACIÓN ORGANIZACIONAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICOFED"}, {"nombre": "Licenciatura en Ciberseguridad y Riesgos en Inteligencia Artificial", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIBMFED"}, {"nombre": "Licenciatura en Innovación y Emprendimiento con Inteligencia Artificial", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBPFED"}, {"nombre": "Licenciatura en Inteligencia Artificial y Ciencia de Datos", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBLFED"}, {"nombre": "Licenciatura en Inteligencia Artificial en Educación", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBOFED"}, {"nombre": "Licenciatura en Ingeniería en Ciencias de Datos e Inteligencia Analítica", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBCFED"}, {"nombre": "Licenciatura en Ingeniería en Programación en la Nube", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIBJFED"}, {"nombre": "Licenciatura en Software para Entretenimiento Digital", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBWFED"}, {"nombre": "Licenciatura en Finanzas y Banca", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBVFED"}, {"nombre": "Licenciatura en Innovación y Transformación de Negocios", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAPFED"}, {"nombre": "Licenciatura en Finanzas y Estrategia Fiscal", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBUFED"}, {"nombre": "Licenciatura en Estrategia y Transformación de Negocios", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIACFED"}, {"nombre": "Licenciatura en Ingeniería en Tecnología de Videojuegos y Realidad Virtual", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBFFED"}, {"nombre": "Licenciatura en Comercio Electrónico y Negocios Digitales", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAMFED"}, {"nombre": "Licenciatura en Tecnologías Interactivas y Virtuales", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIAHFED"}, {"nombre": "MAESTRÍA EN EDUCACIÓN Y DOCENCIA", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMAEDFED"}, {"nombre": "MAESTRÍA EN CONCIENCIA PLENA APLICADA", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMACPFED"}, {"nombre": "MAESTRÍA EN GESTIÓN DIRECTIVA DE INSTITUCIONES EN SALUD", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAGSFED"}, {"nombre": "MAESTRÍA EN DERECHO PROCESAL Y JUICIOS ORALES", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMADJFED"}, {"nombre": "MAESTRÍA EN TECNOLOGÍA EDUCATIVA", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMATDFED"}, {"nombre": "MAESTRÍA EN CIENCIA DE DATOS PARA NEGOCIOS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMACGFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN PÚBLICA", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAABFED"}, {"nombre": "MAESTRÍA EN INGENIERÍA Y TECNOLOGÍA AMBIENTAL", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMATAFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN DE RECURSOS HUMANOS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAARFED"}, {"nombre": "MAESTRÍA EN DIRECCIÓN DE VENTAS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADVFED"}, {"nombre": "MAESTRÍA EN MERCADOTECNIA DIGITAL Y COMERCIO ELECTRÓNICO", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAMDFED"}, {"nombre": "MAESTRÍA EN DERECHO PROCESAL PENAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADRFED"}, {"nombre": "MAESTRÍA EN DERECHOS HUMANOS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADHFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN DE INSTITUCIONES EDUCATIVAS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAAIFED"}, {"nombre": "MAESTRÍA EN COACHING INTEGRAL Y ORGANIZACIONAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMACIFED"}, {"nombre": "MAESTRÍA EN DIRECCIÓN DE PROYECTOS DE INNOVACIÓN", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAPIFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN EN MERCADOTECNIA ESTRATÉGICA", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAMEFED"}, {"nombre": "MAESTRÍA EN DIRECCIÓN DE NEGOCIOS DE ALIMENTOS Y BEBIDAS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMANAFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN DE TECNOLOGÍAS DE LA INFORMACIÓN", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAATFED"}, {"nombre": "MAESTRÍA EN FINANZAS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAFNFED"}, {"nombre": "MAESTRÍA EN DERECHO PROCESAL CONSTITUCIONAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADCFED"}, {"nombre": "MAESTRÍA EN CIBERSEGURIDAD", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMACBFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN DE NEGOCIOS DEPORTIVOS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMANEFED"}, {"nombre": "MAESTRÍA EN CIENCIAS COMPUTACIONALES Y TELECOMUNICACIONES", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMACCFED"}, {"nombre": "MAESTRÍA EN DIRECCIÓN E INGENIERÍA DE SOFTWARE", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMASOFED"}, {"nombre": "MAESTRÍA EN GESTIÓN ESTRATÉGICA DEL CAPITAL HUMANO", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAGEFED"}, {"nombre": "MAESTRÍA EN LOGÍSTICA Y CADENA DE SUMINISTRO", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMALCFED"}, {"nombre": "MAESTRÍA EN IMPUESTOS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAIMFED"}, {"nombre": "MAESTRÍA EN COMERCIO INTERNACIONAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMACNFED"}, {"nombre": "MAESTRÍA EN DESARROLLO SUSTENTABLE Y GESTIÓN AMBIENTAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADGFED"}, {"nombre": "MAESTRÍA EN DIRECCIÓN DE EMPRESAS TURÍSTICAS", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADTFED"}, {"nombre": "MAESTRÍA EN GESTIÓN ORGANIZACIONAL POSITIVA", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAGOFED"}, {"nombre": "MAESTRÍA EN DISEÑO PARA MEDIOS DIGITALES", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMADMFED"}, {"nombre": "MAESTRÍA EN ENERGÍAS RENOVABLES Y EFICIENCIA ENERGÉTICA", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAEEFED"}, {"nombre": "MAESTRÍA EN RESPONSABILIDAD SOCIAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMARSFED"}, {"nombre": "MAESTRÍA EN MERCADOTECNIA POLÍTICA", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAKPFED"}, {"nombre": "MAESTRÍA EN ADMINISTRACIÓN DE NEGOCIOS - MBA INTERNACIONAL", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "#N/A"}, {"nombre": "MAESTRÍA EN DERECHO PROCESAL CONSTITUCIONAL (MODALIDAD EJECUTIVA)", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "0"}, {"nombre": "DOCTORADO EN DERECHO", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDODDFED"}, {"nombre": "DOCTORADO EN GESTIÓN E INNOVACIÓN TECNOLÓGICA", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOGIFED"}, {"nombre": "DOCTORADO EN ADMINISTRACIÓN ESTRATÉGICA EMPRESARIAL", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOAEFED"}, {"nombre": "Licenciatura en Ingeniería Ambiental", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIBHFED"}, {"nombre": "Maestría en Soluciones de Inteligencia Artificial para Negocios y Servicios", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABPFED"}, {"nombre": "Maestría en Innovación Estratégica con Inteligencia Artificial", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABRFED"}, {"nombre": "Maestría en Educación Inteligente y Diseño Instruccional con Inteligencia Artificial", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABQFED"}, {"nombre": "Maestría en Automatización de Procesos y Análisis Predictivo", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABMFED"}, {"nombre": "LICENCIATURA EN INGENIERÍA EN LOGÍSTICA Y TRANSPORTE", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLILTFED"}, {"nombre": "Maestría en Valuación Inmobiliaria", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABOFED"}, {"nombre": "LICENCIATURA EN INTELIGENCIA ARTIFICIAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIIRFED"}, {"nombre": "LICENCIATURA EN EMPRENDIMIENTO", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIMPFED"}, {"nombre": "LICENCIATURA EN AGRONEGOCIOS", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAGFED"}, {"nombre": "LICENCIATURA EN INGENIERÍA EN ENERGÍAS RENOVABLES", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIERFED"}, {"nombre": "LICENCIATURA EN INGENIERÍA EN DESARROLLO DE SOFTWARE", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIIDFED"}, {"nombre": "LICENCIATURA EN DISEÑO Y ANIMACIÓN DIGITAL", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIADFED"}, {"nombre": "LICENCIATURA EN DIRECCIÓN DE ARTE", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIDAFED"}, {"nombre": "Maestría en Alta Dirección y Gobierno Corporativo", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABVFED"}, {"nombre": "LICENCIATURA EN SEGURIDAD INFORMÁTICA", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLISIFED"}, {"nombre": "Maestría en Innovación Educativa y Diseño Instruccional", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAZFED"}, {"nombre": "Licenciatura en Ingeniería en Sistemas Inteligentes", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIBIFED"}, {"nombre": "DOCTORADO EN EDUCACIÓN", "nivel": "Doctorado", "tier": "Doc. Educacion", "clave": "UTLDOEDFED"}, {"nombre": "Doctorado en Urbanismo", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOAIFED"}, {"nombre": "Licenciatura en Comercialización y Dirección de Marcas", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBXFED"}, {"nombre": "Licenciatura en Tecnologías Interactivas y Experiencia e Interfaz de Usuario", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBGFED"}, {"nombre": "Licenciatura en Consultoría y Desarrollo Empresarial", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIAOFED"}, {"nombre": "Licenciatura en Comercialización Turística y Mercados Digitales", "nivel": "Licenciatura", "tier": "Pricing Bajo", "clave": "UTLLICBFED"}, {"nombre": "Licenciatura en Comercio Internacional", "nivel": "Licenciatura", "tier": "Pricing Alto", "clave": "UTLLIABFED"}, {"nombre": "Licenciatura en Publicidad y Medios", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAUFED"}, {"nombre": "Licenciatura en Administración de Negocios Gastronómicos", "nivel": "Licenciatura", "tier": "Pricing Bajo", "clave": "UTLLIBZFED"}, {"nombre": "Licenciatura en Comunicación y Manejo de Redes Sociales", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAWFED"}, {"nombre": "Licenciatura en Comunicación y Periodismo", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLICGFED"}, {"nombre": "Licenciatura en Ingeniería en Automatización Industrial", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBEFED"}, {"nombre": "Maestría en Inteligencia Financiera y Detección de Fraudes", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAACFED"}, {"nombre": "Maestría en Administración de Riesgos Financieros", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMABSFED"}, {"nombre": "Maestría en Innovación en Modelos de Negocio", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMABTFED"}, {"nombre": "Maestría en Finanzas Sustentables y Proyectos de Inversión", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAKFED"}, {"nombre": "Maestría en Economía Digital y Nuevas Formas de Mercado", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAEFED"}, {"nombre": "Maestría en Asesoría Empresarial Estratégica", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAHFED"}, {"nombre": "Maestría en Auditoría Financiera", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAGFED"}, {"nombre": "Maestría en Finanzas Públicas y Gestión Gubernamental", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAJFED"}, {"nombre": "Maestría en Economía Sustentable y Empresas Responsables", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAADFED"}, {"nombre": "Maestría en Estrategia de Comercio Internacional y Aduanas", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAMFED"}, {"nombre": "Maestría en Mercadotecnia Gastronómica y de Destinos", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAUFED"}, {"nombre": "Maestría en Transformación Digital Empresarial", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAOFED"}, {"nombre": "Maestría en Diseño de Interacción y Experiencia de Usuario", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMABUFED"}, {"nombre": "Maestría en Transformación Digital Empresarial", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAAOFED"}, {"nombre": "Maestría en Gestión del Cambio y Transformación Organizacional", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMAAAFED"}, {"nombre": "Maestría en Gestión del Talento y Bienestar Organizacional", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMAAFFED"}, {"nombre": "Maestría en Tecnología para la Gestión Pública y Gobierno Digital", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABEFED"}, {"nombre": "Maestría en Infraestructura y Cómputo en la Nube", "nivel": "Maestria", "tier": "Pricing Medio", "clave": "UTLMABHFED"}, {"nombre": "Maestría en Interfaces Inteligentes y Tecnología Inmersiva", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMABLFED"}, {"nombre": "Licenciatura en Gestión Empresarial y Logística", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBTFED"}, {"nombre": "Licenciatura en Dirección de Operaciones Empresariales", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAQFED"}, {"nombre": "Licenciatura en Dirección Hotelera y Experiencia del Cliente", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIALFED"}, {"nombre": "Licenciatura en Planeación y Evaluación de Proyectos", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAKFED"}, {"nombre": "Licenciatura en Gastronomía Sustentable y Cultura Alimentaria", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBYFED"}, {"nombre": "Licenciatura en Administración Pública y Políticas Económicas", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAEFED"}, {"nombre": "Licenciatura en Derechos Humanos y Justicia Social", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBAFED"}, {"nombre": "Licenciatura en Gestión de Políticas y Gobierno", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAZFED"}, {"nombre": "Licenciatura en Seguridad Pública y Gobernabilidad Democrática", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBBFED"}, {"nombre": "Licenciatura en Lenguas Extranjeras", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBRFED"}, {"nombre": "Licenciatura en Estudios Socioculturales", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAXFED"}, {"nombre": "Licenciatura en Lengua y Literatura", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIBQFED"}, {"nombre": "Licenciatura en Antropología y Diversidad Cultural", "nivel": "Licenciatura", "tier": "Pricing Medio", "clave": "UTLLIAYFED"}, {"nombre": "Maestría en Educación Inclusiva y Diversidad", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMAAYFED"}, {"nombre": "Maestría en Gestión de la Calidad y Procesos Industriales", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMAALFED"}, {"nombre": "Maestría en Organización de Eventos Corporativos y Convenciones", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMAAVFED"}, {"nombre": "Maestría en Políticas Sociales y Bienestar Social", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMAAWFED"}, {"nombre": "Maestría en Justicia Social y Transformación Comunitaria", "nivel": "Maestria", "tier": "Pricing Bajo", "clave": "UTLMAAXFED"}, {"nombre": "Doctorado en Desarrollo Sostenible y Gestión Ambiental", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOALFED"}, {"nombre": "Doctorado en Políticas Públicas y Gobernanza", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOAQFED"}, {"nombre": "Doctorado en Liderazgo Educativo y Gestión Escolar", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOADFED"}, {"nombre": "Doctorado en Tecnología Educativa e Innovación Didáctica", "nivel": "Doctorado", "tier": "Resto de los Doc.", "clave": "UTLDOACFED"}, {"nombre": "Maestría en Cultura y Transformación Digital", "nivel": "Maestria", "tier": "Pricing Alto", "clave": "UTLMABCFED"}];      // catálogo completo de carreras (no es sensible)
-var PRECIOS = [{"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Medio", "antiguedad": "Hotlead", "equsa": false, "pagos": [149, 207, 246, 246, 246], "nombrePaquete": "USA.P5.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Medio", "antiguedad": "RMKT+30", "equsa": false, "pagos": [113, 181, 231, 231, 231], "nombrePaquete": "USA.P6.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Medio", "antiguedad": "RMKT+60", "equsa": false, "pagos": [113, 170, 210, 210, 210], "nombrePaquete": "USA.P7.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Medio", "antiguedad": "SUPER PROMO", "equsa": false, "pagos": [134, 197, 241, 241, 241], "nombrePaquete": "USA.P8.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Alto", "antiguedad": "Hotlead", "equsa": false, "pagos": [149, 207, 253, 253, 253], "nombrePaquete": "USA.P1.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Alto", "antiguedad": "RMKT+30", "equsa": false, "pagos": [113, 181, 238, 238, 238], "nombrePaquete": "USA.P2.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Alto", "antiguedad": "RMKT+60", "equsa": false, "pagos": [113, 170, 217, 217, 217], "nombrePaquete": "USA.P3.LI.INT.", "precioLista": 500}, {"nivel": "Licenciatura", "jornada": "Intensiva", "tier": "Pricing Alto", "antiguedad": "SUPER PROMO", "equsa": false, "pagos": [134, 197, 248, 248, 248], "nombrePaquete": "USA.P4.LI.INT.", "precioLista": 500}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Medio", "antiguedad": "Hotlead", "equsa": false, "pagos": [187, 260, 316, 316, 316], "nombrePaquete": "USA.P1.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Medio", "antiguedad": "RMKT+30", "equsa": false, "pagos": [142, 227, 298, 298, 298], "nombrePaquete": "USA.P2.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Medio", "antiguedad": "RMKT+60", "equsa": false, "pagos": [133, 208, 270, 270, 270], "nombrePaquete": "USA.P3.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Medio", "antiguedad": "SUPER PROMO", "equsa": false, "pagos": [169, 245, 304, 304, 304], "nombrePaquete": "USA.P4.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Alto", "antiguedad": "Hotlead", "equsa": false, "pagos": [193, 268, 325, 325, 325], "nombrePaquete": "USA.P5.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Alto", "antiguedad": "RMKT+30", "equsa": false, "pagos": [146, 234, 307, 307, 307], "nombrePaquete": "USA.P6.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Alto", "antiguedad": "RMKT+60", "equsa": false, "pagos": [137, 214, 278, 278, 278], "nombrePaquete": "USA.P7.MAE.INT.", "precioLista": 600}, {"nivel": "Maestria", "jornada": "", "tier": "Pricing Alto", "antiguedad": "SUPER PROMO", "equsa": false, "pagos": [174, 252, 313, 313, 313], "nombrePaquete": "USA.P8.MAE.INT.", "precioLista": 600}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Medio", "antiguedad": "Hotlead", "equsa": false, "pagos": [248, 345, 416, 416, 416], "nombrePaquete": "USA.P1.DOC.", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Medio", "antiguedad": "RMKT+30", "equsa": false, "pagos": [188, 301, 392, 392, 392], "nombrePaquete": "USA.P2.DOC.", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Medio", "antiguedad": "RMKT+60", "equsa": false, "pagos": [191, 283, 355, 355, 355], "nombrePaquete": "USA.P3.DOC.", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Medio", "antiguedad": "SUPER PROMO", "equsa": false, "pagos": [222, 365, 401, 401, 401], "nombrePaquete": "USA.P4.DOC.", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Alto", "antiguedad": "Hotlead", "equsa": false, "pagos": [255, 355, 428, 428, 428], "nombrePaquete": "USA.P5.DOC.4.10.26", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Alto", "antiguedad": "RMKT+30", "equsa": false, "pagos": [194, 310, 404, 404, 404], "nombrePaquete": "USA.P6.DOC.4.10.26", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Alto", "antiguedad": "RMKT+60", "equsa": false, "pagos": [197, 291, 366, 366, 366], "nombrePaquete": "USA.P7.DOC.4.10.26", "precioLista": 841}, {"nivel": "Doctorado", "jornada": "", "tier": "Pricing Alto", "antiguedad": "SUPER PROMO", "equsa": false, "pagos": [229, 376, 413, 413, 413], "nombrePaquete": "USA.P8.DOC.4.10.26", "precioLista": 841}];        // grilla de precios SOLO de este país
-var ACCESORIOS = [{"id": "tit", "grupo": "Titulación", "nombre": "Titulación", "precios": {"Licenciatura": 15, "Maestria": 25, "Doctorado": 20}, "incluido": false}, {"id": "titulo50", "grupo": "Titulación", "nombre": "Título 50%", "precios": {}, "incluido": false}, {"id": "welbe", "grupo": "Bienestar", "nombre": "Welbe", "precios": {}, "incluido": false}, {"id": "welbe_premium", "grupo": "Bienestar", "nombre": "Welbe Premium", "precios": {}, "incluido": false}, {"id": "asistencia_plus", "grupo": "Bienestar", "nombre": "Asistencia Plus", "precios": {"Licenciatura": 4, "Maestria": 4, "Doctorado": 4}, "incluido": false}, {"id": "sesiones_ejecutivas", "grupo": "Experiencia", "nombre": "Sesiones Ejecutivas", "precios": {}, "incluido": false}, {"id": "hibridas", "grupo": "Experiencia", "nombre": "Híbridas", "precios": {}, "incluido": false}, {"id": "senior_mayor", "grupo": "Experiencia", "nombre": "Senior/Mayor", "precios": {}, "incluido": false}, {"id": "utel_joven", "grupo": "Experiencia", "nombre": "Utel Jóven", "precios": {}, "incluido": false}, {"id": "utel_x", "grupo": "Plataforma", "nombre": "Utel x", "precios": {"Licenciatura": 5, "Maestria": 5, "Doctorado": 5}, "incluido": false}, {"id": "ucamp", "grupo": "Plataforma", "nombre": "U-Camp", "precios": {"Licenciatura": 5}, "incluido": false}, {"id": "cambridge", "grupo": "Idioma", "nombre": "Cambridge", "precios": {}, "incluido": false}, {"id": "voxy", "grupo": "Idioma", "nombre": "Voxy", "precios": {}, "incluido": true}, {"id": "duolingo", "grupo": "Idioma", "nombre": "Duolingo", "precios": {}, "incluido": false}, {"id": "utel_ingles", "grupo": "Idioma", "nombre": "Utel en Inglés", "precios": {"Licenciatura": 30, "Maestria": 30}, "incluido": false}, {"id": "coursera", "grupo": "Certificación", "nombre": "Coursera", "precios": {"Maestria": 13, "Doctorado": 13}, "incluido": false}, {"id": "facebook", "grupo": "Certificación", "nombre": "Facebook", "precios": {}, "incluido": false}, {"id": "cifal", "grupo": "Certificación", "nombre": "Cifal Ciberseguridad", "precios": {}, "incluido": false}, {"id": "microsoft", "grupo": "Certificación", "nombre": "Microsoft", "precios": {}, "incluido": false}, {"id": "tableau", "grupo": "Certificación", "nombre": "Tableau", "precios": {}, "incluido": false}, {"id": "gcloud", "grupo": "Certificación", "nombre": "Google Cloud", "precios": {}, "incluido": false}, {"id": "gads", "grupo": "Certificación", "nombre": "Google Ads", "precios": {}, "incluido": false}, {"id": "legal", "grupo": "Certificación", "nombre": "Legaltech", "precios": {}, "incluido": false}, {"id": "platzi", "grupo": "Certificación", "nombre": "Platzi", "precios": {}, "incluido": false}];  // accesorios SOLO de este país (puede venir vacío)
-// Fechas de inicio del campus de este país, por clave de programa sin el prefijo de campus
-// (ej. "LICFFED"). Salen del Excel "CONFIGURACIÓN DE FECHAS", la misma base que usa México.
-var INICIOS = {"DOACFED": ["04/01/2027", "03/05/2027"], "DOADFED": ["04/01/2027", "03/05/2027"], "DOAEFED": ["04/01/2027", "03/05/2027"], "DOAIFED": ["04/01/2027", "03/05/2027"], "DOALFED": ["04/01/2027", "03/05/2027"], "DOAQFED": ["04/01/2027", "03/05/2027"], "DOEDFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "LIAAFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIABFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIACFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIADFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIAEFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAFFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIAGFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIAHFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAKFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIALFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAMFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIANFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIAOFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAPFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAQFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIARFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIATFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIAUFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAVFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIAWFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAXFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAYFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIAZFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBAFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIBBFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIBEFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIBFFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBGFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBHFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIBIFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIBJFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBLFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBMFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIBOFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIBPFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBQFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBRFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBUFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBVFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBWFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBXFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBYFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LIBZFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LICAFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LICBFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LICCFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LICDFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LICFFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LICGFED": ["04/01/2027", "01/03/2027", "03/05/2027", "05/07/2027"], "LICOFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LICPFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LICRFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIDAFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIDSFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIEFFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIERFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIIAFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIIIFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIIRFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIISFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LILTFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LIMMFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIMPFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LINIFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIPOFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LIPPFED": ["07/12/2026", "04/01/2027", "18/01/2027", "01/02/2027", "15/02/2027", "01/03/2027", "15/03/2027", "05/04/2027", "19/04/2027", "03/05/2027", "17/05/2027", "07/06/2027", "05/07/2027"], "LISIFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LITEFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "LITUFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027", "07/06/2027", "05/07/2027"], "MAAAFED": ["04/01/2027", "03/05/2027"], "MAABFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAACFED": ["04/01/2027", "03/05/2027"], "MAADFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAAFFED": ["04/01/2027", "03/05/2027"], "MAAGFED": ["04/01/2027", "03/05/2027"], "MAAHFED": ["04/01/2027", "03/05/2027"], "MAAIFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAAJFED": ["04/01/2027", "03/05/2027"], "MAAKFED": ["04/01/2027", "03/05/2027"], "MAALFED": ["04/01/2027", "03/05/2027"], "MAAMFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAAOFED": ["04/01/2027", "03/05/2027"], "MAARFED": ["04/01/2027", "03/05/2027"], "MAATFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAAUFED": ["04/01/2027", "03/05/2027"], "MAAVFED": ["04/01/2027", "03/05/2027"], "MAAWFED": ["04/01/2027", "03/05/2027"], "MAAXFED": ["04/01/2027", "03/05/2027"], "MAAYFED": ["04/01/2027", "03/05/2027"], "MAAZFED": ["04/01/2027", "03/05/2027"], "MABCFED": ["04/01/2027", "03/05/2027"], "MABEFED": ["04/01/2027", "03/05/2027"], "MABHFED": ["04/01/2027", "03/05/2027"], "MABLFED": ["04/01/2027", "03/05/2027"], "MABMFED": ["04/01/2027", "03/05/2027"], "MABOFED": ["04/01/2027", "03/05/2027"], "MABPFED": ["04/01/2027", "03/05/2027"], "MABQFED": ["04/01/2027", "03/05/2027"], "MABRFED": ["04/01/2027", "03/05/2027"], "MABSFED": ["04/01/2027", "03/05/2027"], "MABTFED": ["04/01/2027", "03/05/2027"], "MABVFED": ["04/01/2027", "03/05/2027"], "MACBFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MACIFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MACNFED": ["04/01/2027", "03/05/2027"], "MACPFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MADGFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MADHFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MADMFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MADVFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAEDFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAEEFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAFNFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAGEFED": ["04/01/2027", "03/05/2027"], "MAGOFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAGSFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MAIMFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAKPFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MALCFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAMDFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MAMEFED": ["04/01/2027", "03/05/2027"], "MAPIFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"], "MARSFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MASOFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MATAFED": ["04/01/2027", "01/03/2027", "03/05/2027"], "MATDFED": ["04/01/2027", "01/02/2027", "01/03/2027", "05/04/2027", "03/05/2027"]};
-var CICLOS_ACTIVOS = 2; // cuántas fechas futuras se ofrecen (igual que México)
-
-var UCAMP_PROGRAMAS = [
-  "LICENCIATURA EN INGENIERÍA INDUSTRIAL",
-  "LICENCIATURA EN INGENIERÍA EN SISTEMAS COMPUTACIONALES",
-  "LICENCIATURA EN INGENIERÍA INDUSTRIAL Y ADMINISTRACIÓN",
-  "LICENCIATURA EN INGENIERÍA EN LOGÍSTICA Y TRANSPORTE",
-  "LICENCIATURA EN INTELIGENCIA ARTIFICIAL",
-  "LICENCIATURA EN INGENIERÍA EN ENERGÍAS RENOVABLES",
-  "LICENCIATURA EN INGENIERÍA EN DESARROLLO DE SOFTWARE",
-  "LICENCIATURA EN SEGURIDAD INFORMÁTICA",
-  "LICENCIATURA EN INTELIGENCIA ARTIFICIAL APLICADA A NEGOCIOS, INDUSTRIA Y AUTOMATIZACIÓN",
-  "Licenciatura en Ética y Gobernanza de la Inteligencia Artificial",
-  "Licenciatura en Ciberseguridad y Riesgos en Inteligencia Artificial",
-  "Licenciatura en Innovación y Emprendimiento con Inteligencia Artificial",
-  "Licenciatura en Inteligencia Artificial en Educación",
-  "Licenciatura en Ingeniería en Ciencias de Datos e Inteligencia Analítica",
-  "Licenciatura en Ingeniería en Programación en la Nube",
-  "Licenciatura en Software para Entretenimiento Digital",
-  "Licenciatura en Ingeniería en Sistemas Inteligentes",
-  "Licenciatura en Ingeniería en Tecnología de Videojuegos y Realidad Virtual",
-  "Licenciatura en Comercio Electrónico y Negocios Digitales",
-  "Licenciatura en Tecnologías Interactivas y Virtuales",
-  "Licenciatura en Ingeniería Ambiental",
-  "Licenciatura en Ingeniería Robótica"
-].map(function(s){return s.toLowerCase();});
-
-var CERT_IDS = ['coursera','platzi','facebook','cifal','microsoft','tableau','gcloud','gads','legal'];
-var IDIOMA_IDS = ['cambridge','duolingo'];
-var EXPERIENCIA_IDS = ['sesiones_ejecutivas','hibridas','senior_mayor','utel_joven'];
-
-var state = {
-  carrera: null,
-  jornada: null,
-  antig: null,
-  equsa: false,
-  inicio: null,
-  seleccion: {}, // id accesorio -> true
-  ucampAuto: false
-};
-
-function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
-
-/* ==================== INIT ==================== */
-function init(){
-  var sel = g('selCarrera');
-  sel.innerHTML = '';
-  CATALOGO.forEach(function(p, idx){
-    var opt = document.createElement('option');
-    opt.value = idx;
-    opt.textContent = p.nombre;
-    sel.appendChild(opt);
-  });
-  makeSearchable('selCarrera', onCarreraChange);
-  onCarreraChange();
-}
-
-function onCarreraChange(){
-  var idx = parseInt(g('selCarrera').value);
-  state.carrera = CATALOGO[idx] || null;
-  state.seleccion = {};
-  rebuildInicioOptions();
-  rebuildJornadaOptions();
-}
-
-/* ==================== FECHA DE INICIO ==================== */
-function parseFecha(d){ var p=d.split('/'); return new Date(+p[2], +p[1]-1, +p[0]); }
-function fechasFuturas(){
-  if(!state.carrera || !state.carrera.clave) return [];
-  var dates = INICIOS[state.carrera.clave.slice(3)] || [];
-  var hoy = new Date(); hoy.setHours(0,0,0,0);
-  return dates.filter(function(d){ return parseFecha(d) >= hoy; })
-    .sort(function(a,b){ return parseFecha(a) - parseFecha(b); })
-    .slice(0, CICLOS_ACTIVOS);
-}
-function rebuildInicioOptions(){
-  var sel = g('selInicio');
-  var fechas = fechasFuturas();
-  sel.innerHTML = '';
-  if(!fechas.length){
-    sel.innerHTML = '<option value="">Sin fechas en este campus</option>';
-    sel.disabled = true;
-    state.inicio = null;
-    return;
-  }
-  sel.disabled = false;
-  sel.innerHTML = '<option value="">— Seleccionar fecha de inicio —</option>';
-  fechas.forEach(function(d){
-    var opt = document.createElement('option');
-    opt.value = d; opt.textContent = d;
-    sel.appendChild(opt);
-  });
-  if(fechas.indexOf(state.inicio) === -1) state.inicio = null;
-  sel.value = state.inicio || '';
-}
-function onInicioChange(){
-  state.inicio = g('selInicio').value || null;
-  render();
-}
-
-function rebuildJornadaOptions(){
-  var sel = g('selJornada');
-  sel.innerHTML = '';
-  if(!state.carrera){ sel.disabled = true; return; }
-  var nivel = state.carrera.nivel;
-  var opciones;
-  if(nivel === 'Licenciatura'){
-    opciones = ['Completa','Intensiva'];
-  } else {
-    opciones = ['']; // Maestria/Doctorado: sin jornada en la grilla internacional
-  }
-  // Solo ofrecer jornadas que realmente tengan al menos una fila para este país+nivel+tier
-  var disponibles = opciones.filter(function(j){
-    return PRECIOS.some(function(row){
-      return row.nivel === nivel && row.jornada === j && row.tier === state.carrera.tier;
-    });
-  });
-  if(disponibles.length === 0) disponibles = opciones; // si no hay nada, se mostrará "no disponible" luego igual
-  disponibles.forEach(function(j){
-    var opt = document.createElement('option');
-    opt.value = j;
-    opt.textContent = j === '' ? 'Estándar' : j;
-    sel.appendChild(opt);
-  });
-  sel.disabled = false;
-  onJornadaChange();
-}
-
-function onJornadaChange(){
-  state.jornada = g('selJornada').value;
-  rebuildAntigOptions();
-}
-
-function rebuildAntigOptions(){
-  var sel = g('selAntig');
-  sel.innerHTML = '';
-  if(!state.carrera){ sel.disabled = true; return; }
-  var nivel = state.carrera.nivel;
-  var tier = state.carrera.tier;
-  var jornada = state.jornada;
-  var candidatos = PRECIOS.filter(function(row){
-    return row.nivel === nivel && row.jornada === jornada && row.tier === tier;
-  });
-  var antigs = [];
-  candidatos.forEach(function(row){
-    if(antigs.indexOf(row.antiguedad) === -1) antigs.push(row.antiguedad);
-  });
-  antigs.forEach(function(a){
-    var opt = document.createElement('option');
-    opt.value = a;
-    opt.textContent = a;
-    sel.appendChild(opt);
-  });
-  sel.disabled = antigs.length === 0;
-  if(antigs.length === 0){
-    var opt = document.createElement('option');
-    opt.value = '';
-    opt.textContent = 'Sin opciones';
-    sel.appendChild(opt);
-  }
-  onAntigChange();
-}
-
-function onAntigChange(){
-  state.antig = g('selAntig').value;
-  rebuildEqusaOptions();
-}
-
-/* ==================== EQUIVALENCIA DE TÍTULO EN USA ==================== */
-function rebuildEqusaOptions(){
-  var fg = g('fgEqusa');
-  if(!state.carrera){ fg.style.display = 'none'; render(); return; }
-  var nivel = state.carrera.nivel, tier = state.carrera.tier, jornada = state.jornada, antig = state.antig;
-  var candidatos = PRECIOS.filter(function(row){
-    return row.nivel === nivel && row.jornada === jornada && row.tier === tier && row.antiguedad === antig;
-  });
-  var tieneFalse = candidatos.some(function(r){ return r.equsa === false; });
-  var tieneTrue = candidatos.some(function(r){ return r.equsa === true; });
-  if(tieneFalse && tieneTrue){
-    // Ambas variantes existen para esta combinación: hay que preguntar.
-    fg.style.display = '';
-    state.equsa = g('selEqusa').value === 'true';
-  } else {
-    // Solo existe una variante (o ninguna): no hace falta preguntar.
-    fg.style.display = 'none';
-    state.equsa = tieneTrue && !tieneFalse;
-  }
-  render();
-}
-
-function onEqusaChange(){
-  state.equsa = g('selEqusa').value === 'true';
-  render();
-}
-
-/* ==================== BÚSQUEDA DE FILA DE PRECIO ==================== */
-function findRow(){
-  if(!state.carrera) return null;
-  var nivel = state.carrera.nivel;
-  var tier = state.carrera.tier;
-  var jornada = state.jornada;
-  var antig = state.antig;
-  var equsa = state.equsa;
-  var matches = PRECIOS.filter(function(row){
-    return row.nivel === nivel && row.jornada === jornada && row.tier === tier && row.antiguedad === antig && row.equsa === equsa;
-  });
-  if(matches.length !== 1) return null; // 0 = no existe; >1 = ambiguo en la fuente, no se adivina
-  return matches[0];
-}
-
-/* ==================== RENDER PRINCIPAL ==================== */
-function render(){
-  var row = findRow();
-  var esUcamp = state.carrera && UCAMP_PROGRAMAS.indexOf(state.carrera.nombre.toLowerCase()) !== -1;
-  state.ucampAuto = esUcamp;
-
-  if(!row){
-    g('resultado').style.display = 'none';
-    g('sinDatos').style.display = 'block';
-    return;
-  }
-  g('sinDatos').style.display = 'none';
-  g('resultado').style.display = 'block';
-
-  g('biInfo').innerHTML =
-    '<span><strong>Carrera:</strong> '+esc(state.carrera.nombre)+'</span>'+
-    '<span><strong>Nivel:</strong> '+esc(state.carrera.nivel)+'</span>'+
-    (state.inicio ? '<span><strong>Inicio:</strong> '+esc(state.inicio)+'</span>' : '')+
-    '<span><strong>Precio de lista:</strong> '+(row.precioLista!=null?fmt(row.precioLista):'no disponible')+'</span>'+
-    '<span><strong>Paquete:</strong> '+esc(row.nombrePaquete||'no disponible')+'</span>';
-
-  renderAccesorios();
-  renderTable('tbodyPagos', row.pagos, row.nombrePaquete||'');
-  renderTotales(row);
-}
-
-function esc(s){
-  var d = document.createElement('div');
-  d.textContent = s == null ? '' : s;
-  return d.innerHTML;
-}
-
-/* ==================== TABLA DE PAGOS ESCALONADOS ==================== */
-function renderTable(tbodyId, prices, pkg){
-  var tb = g(tbodyId); tb.innerHTML = '';
-  var accTotal = getAccTotal();
-  var rows = []; var i = 0;
-  while(i < prices.length){
-    var p = prices[i];
-    if(i === 0){ rows.push({label:'Mes 1', p:p}); i++; }
-    else if(i === 1){ rows.push({label:'Mes 2', p:p}); i++; }
-    else {
-      var lastIdx = i;
-      while(lastIdx+1 < prices.length && prices[lastIdx+1] === p) lastIdx++;
-      var label = (lastIdx === prices.length-1) ? ('Mes '+(i+1)+' en adelante') : ((i===lastIdx) ? ('Mes '+(i+1)) : ('Mes '+(i+1)+' al '+(lastIdx+1)));
-      rows.push({label:label, p:p});
-      i = lastIdx+1;
-    }
-  }
-  rows.forEach(function(row){
-    var total = row.p + accTotal;
-    var tr = document.createElement('tr');
-    tr.innerHTML = '<td class="tm">'+row.label+'</td><td class="tp">'+fmt(row.p)+'</td><td class="tp-acc">'+(accTotal>0?'+'+fmt(accTotal):'—')+'</td><td class="tp">'+fmt(total)+'</td><td class="tc">'+esc(pkg)+'</td>';
-    tb.appendChild(tr);
-  });
-}
-
-/* ==================== DESCARGA / PROPUESTA COMERCIAL ==================== */
-var UTEL_LOGO_SVG = '<svg height="__H__" style="width:auto;display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056.63 416.2"><path fill="#ffffff" d="M205.62,0V160.83h0v25.84h0c0,2.13-.11,4.23-.3,6.32h0c-1.16,12.87-5.88,25.04-13.62,35.45-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.1,20.8-49.82,20.82h-.02c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45h0c-.19-2.09-.3-4.19-.3-6.31h0v-25.85h0V0H0V186.65c0,2.13,.06,4.24,.16,6.34,1.1,23.48,8.28,45.43,19.97,64.33,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14,25.85,0,50.06-7.39,70.64-20.14,10.36-6.42,19.76-14.23,28.03-23.11,6.03-6.48,11.48-13.52,16.16-21.09,11.7-18.9,18.87-40.85,19.97-64.33,.1-2.1,.16-4.22,.16-6.34V0h-64.33Z"/><path fill="#ffffff" d="M790.81,128.66h0c-1.1-23.48-8.28-45.43-19.98-64.33-4.68-7.57-10.13-14.6-16.16-21.09-8.26-8.88-17.67-16.69-28.03-23.11C706.06,7.41,681.81,0,655.97,0h-.04c-25.85,0-50.06,7.39-70.64,20.14-10.36,6.41-19.76,14.23-28.03,23.11-6.03,6.48-11.48,13.52-16.16,21.09-11.7,18.9-18.87,40.85-19.98,64.33h0c-.1,2.1-.16,4.22-.16,6.34v51.65c0,2,.06,3.98,.15,5.96h0l.02,.36v.05l.02,.31h0c1.15,23.35,8.31,45.19,19.95,63.99,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14h.07c25.83,0,50.02-7.38,70.59-20.1,10.36-6.41,19.82-14.26,28.08-23.14l-17.7-21.09-10.38-12.36-13.87-16.52c-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.11,20.8-49.82,20.82h-.09c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45h205.23c.1-2.1,.16-4.2,.16-6.32v-51.68c0-2.12-.06-4.23-.16-6.33Zm-134.88,32.21v-.09l.04,.04-.04,.04Zm17.51-32.21h-87.85c1.16-12.87,5.88-25.04,13.62-35.45,2.09-2.82,4.36-5.53,6.9-8.07,13.42-13.42,31.11-20.81,49.83-20.82h.04c18.73,0,36.44,7.39,49.86,20.82,2.53,2.53,4.8,5.25,6.9,8.07,7.74,10.41,12.46,22.58,13.62,35.45h-52.91Z"/><path fill="#ffffff" d="M1038.92,257.32l-10.33-12.3-13.92-16.58c-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.11,20.8-49.82,20.82h-.09c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45h0c-.19-2.09-.3-4.19-.3-6.31h0V0h-64.33V186.65c0,2.13,.06,4.24,.16,6.34,1.1,23.48,8.28,45.43,19.97,64.33,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14h.07c20.24,0,39.46-4.55,56.73-12.63,4.78-2.23,9.46-4.75,13.92-7.51,10.36-6.41,19.76-14.23,28.03-23.11l-17.7-21.09Z"/><path fill="#ffffff" d="M198,380.58c0,9.8-3.08,18.19-9.25,25.17-6.16,6.97-13.58,10.46-22.25,10.46s-16.09-3.49-22.25-10.46c-6.16-6.97-9.25-15.36-9.25-25.17v-28.66h11.17v28.66c0,6.32,2.02,11.76,5.97,16.23,3.95,4.47,8.76,6.75,14.35,6.75s10.4-2.29,14.35-6.75c3.95-4.47,5.97-9.91,5.97-16.23v-28.66h11.17v28.66Z"/><path fill="#ffffff" d="M233.56,372.63v43.58h-11.17v-64.28h7.9l41.7,43.58v-43.58h11.17v64.28h-7.8l-41.8-43.58Z"/><path fill="#ffffff" d="M318.95,351.93v64.28h-11.17v-64.28h11.17Z"/><path fill="#ffffff" d="M372.84,396.7l22.06-44.78h12.9l-31.59,64.28h-6.65l-31.69-64.28h12.91l22.06,44.78Z"/><path fill="#ffffff" d="M477.88,403.57v12.64h-51.15v-64.28h51.15v12.64h-39.97v13.18h31.3v12.64h-31.3v13.18h39.97Z"/><path fill="#ffffff" d="M513.67,393.65v22.55h-11.17v-64.28h38.72c5.11,0,9.53,2.07,13.1,6.1,3.56,4.03,5.39,9.04,5.39,14.82,0,9.48-5.59,17.43-13.39,20.05l16.18,23.31h-14.26l-15.6-22.55h-18.97Zm0-29.09v16.45h27.55c4.14,0,7.32-3.49,7.32-8.17s-3.18-8.28-7.32-8.28h-27.55Z"/><path fill="#ffffff" d="M630.07,413.37c-5.88,1.85-11.75,2.83-17.53,2.83-3.18,0-6.93-.44-11.17-1.42-4.14-.98-10.79-2.94-19.94-5.99l3.18-12.09c10.98,3.6,19.74,5.67,26.29,6.21,6.55,.55,11.85,0,15.99-1.75,2.6-.76,4.33-2.62,4.33-4.25,0-1.75-1.73-3.6-4.53-4.47-2.31-.55-7.51-1.31-15.7-2.07-8.19-.76-14.45-2.29-18.78-4.36-5.78-2.95-9.44-8.61-9.44-15.04,0-7.3,4.82-13.51,11.85-16.02,11.27-4.25,24.75-3.71,44.11,2.72l-3.28,12.09c-16.85-5.77-29.09-6.21-37.66-2.72-2.41,.87-3.85,2.51-3.85,3.92,0,1.31,.96,2.51,2.79,3.49,3.76,1.85,9.44,3.05,17.05,3.7,7.7,.65,12.9,1.31,15.6,2.07,7.71,2.18,12.91,8.82,12.91,16.67,0,7.41-4.91,13.95-12.23,16.45Z"/><path fill="#ffffff" d="M678.26,351.93v64.28h-11.17v-64.28h11.17Z"/><path fill="#ffffff" d="M702.87,416.2v-64.28h30.24c7.9,0,14.64,3.16,20.13,9.48,5.49,6.21,8.28,13.84,8.28,22.66s-2.79,16.45-8.28,22.77c-5.49,6.21-12.24,9.37-20.13,9.37h-30.24Zm11.17-51.64v39h19.07c4.72,0,8.76-1.85,12.14-5.66,3.37-3.82,5.1-8.5,5.1-13.84s-1.73-9.92-5.1-13.73c-3.37-3.81-7.42-5.77-12.14-5.77h-19.07Z"/><path fill="#ffffff" d="M826.02,397.57h-31.69l-10.02,18.63h-12.62l34.67-64.28h7.61l34.67,64.28h-12.62l-10.02-18.63Zm-6.55-12.2l-9.25-17.11-9.25,17.11h18.49Z"/><path fill="#ffffff" d="M862.38,416.2v-64.28h30.24c7.9,0,14.64,3.16,20.13,9.48,5.49,6.21,8.28,13.84,8.28,22.66s-2.79,16.45-8.28,22.77c-5.49,6.21-12.24,9.37-20.13,9.37h-30.24Zm11.17-51.64v39h19.07c4.72,0,8.76-1.85,12.14-5.66,3.37-3.82,5.1-8.5,5.1-13.84s-1.73-9.92-5.1-13.73c-3.37-3.81-7.42-5.77-12.14-5.77h-19.07Z"/><path fill="#ffffff" d="M512.9,273.07c-1.85-2.99-3.6-6.04-5.26-9.14-5.98-11.23-10.66-23.21-13.9-35.46l-.02-.03c-2.09,2.82-4.36,5.53-6.9,8.07-13.41,13.41-31.11,20.8-49.82,20.82h-.09c-18.71-.01-36.4-7.4-49.82-20.82-2.53-2.53-4.8-5.25-6.9-8.07-7.74-10.41-12.46-22.58-13.62-35.45-.19-2.09-.3-4.2-.3-6.32v-25.84h0v-32.17h104.9l-.03-64.33h-104.87V0h-64.33V186.65c0,2.13,.06,4.24,.16,6.34,1.1,23.48,8.28,45.43,19.97,64.33,4.68,7.57,10.13,14.6,16.16,21.09,8.27,8.88,17.67,16.69,28.03,23.11,20.58,12.74,44.79,20.13,70.64,20.14h.07c25.83,0,50.02-7.38,70.59-20.1,5.91-3.66,11.52-7.85,16.77-12.36-4.17-5.21-8.04-10.58-11.47-16.12Z"/></svg>';
-
-function descargarResumen(){
-  var row = findRow();
-  if(!row || !state.carrera) return;
-  var accTotal = getAccTotal();
-  var prices = row.pagos;
-  var pagoRows = []; var i = 0;
-  while(i < prices.length){
-    var p = prices[i];
-    if(i === 0){ pagoRows.push({label:'Mes 1', p:p}); i++; }
-    else if(i === 1){ pagoRows.push({label:'Mes 2', p:p}); i++; }
-    else {
-      var lastIdx = i;
-      while(lastIdx+1 < prices.length && prices[lastIdx+1] === p) lastIdx++;
-      var label = (lastIdx === prices.length-1) ? ('Mes '+(i+1)+' en adelante') : ((i===lastIdx) ? ('Mes '+(i+1)) : ('Mes '+(i+1)+' al '+(lastIdx+1)));
-      pagoRows.push({label:label, p:p});
-      i = lastIdx+1;
-    }
-  }
-  var finalAmt = fmt((prices[prices.length-1]||0) + accTotal);
-
-  var tableRows = '';
-  pagoRows.forEach(function(r, idx){
-    var total = r.p + accTotal;
-    var isLast = idx === pagoRows.length-1;
-    var bg = isLast ? 'background:#f8f8ff' : '';
-    tableRows += '<tr style="border-bottom:1px solid #e5e7eb;'+bg+'">'
-      +'<td style="padding:10px 16px;font-size:13px;color:#6b7280">'+esc(r.label)+'</td>'
-      +'<td style="padding:10px 16px;font-size:15px;font-weight:700;color:#1c2d1a">'+fmt(total)+'</td>'
-      +'</tr>';
-  });
-
-  var incChips = '';
-  ACCESORIOS.forEach(function(a){
-    if(a.incluido || (a.id === 'ucamp' && state.ucampAuto)){
-      incChips += '<span style="display:inline-block;background:#dcfce7;color:#06ba06;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:600;margin:3px">✓ '+esc(a.nombre)+'</span>';
-    } else if(state.seleccion[a.id]){
-      incChips += '<span style="display:inline-block;background:#edfcd8;color:#1c2d1a;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:600;margin:3px">✓ '+esc(a.nombre)+'</span>';
-    }
-  });
-
-  var html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">'
-    +'<link rel="preconnect" href="https://fonts.googleapis.com">'
-    +'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    +'<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">'
-    +'<title>Propuesta UTEL — '+esc(state.carrera.nombre)+'</title>'
-    +'<style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}'
-    +'body{font-family:Inter,system-ui,sans-serif;background:#f0f0f0;padding:20px}'
-    +'.page{background:#fff;max-width:680px;margin:0 auto;border-radius:8px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.12)}'
-    +'@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{background:#fff;padding:0}.page{box-shadow:none;border-radius:0;max-width:100%}}'
-    +'</style></head><body><div class="page">'
-    +'<div style="background:#062A17;padding:28px 40px 28px;position:relative;overflow:hidden;">'
-    +'<svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.07;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" preserveAspectRatio="none"><path d="M-20,120 Q170,30 360,100 Q550,170 710,70" fill="none" stroke="#00B140" stroke-width="2.5"/><path d="M-20,160 Q200,70 400,140 Q580,200 710,110" fill="none" stroke="#00B140" stroke-width="1.5"/></svg>'
-    +'<div style="position:relative;z-index:2;">'
-    +'<div style="display:flex;align-items:center;margin-bottom:20px;">'
-    + UTEL_LOGO_SVG.replace('__H__','44')
-    +'<div style="width:1px;height:44px;background:rgba(255,255,255,.2);margin:0 20px;flex-shrink:0;"></div>'
-    +'<div style="font-size:11px;font-weight:700;color:#63D471;letter-spacing:.1em;text-transform:uppercase;">&#9658; PROPUESTA COMERCIAL</div>'
-    +'</div>'
-    +'<div style="font-size:26px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px;">'+esc(state.carrera.nombre)+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">'
-    +'<span style="display:inline-block;background:#00B140;color:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700">'+esc(state.carrera.nivel)+'</span>'
-    +(state.inicio ? '<span style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:600">Inicio '+esc(state.inicio)+'</span>' : '')
-    +'<span style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:600">&#9201; V&aacute;lido por 24 hs</span>'
-    +'</div></div></div>'
-    +'<div style="padding:24px 28px">'
-    +'<div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-bottom:10px">Estructura de pagos</div>'
-    +'<table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:20px">'
-    +'<thead><tr style="background:#f9fafb">'
-    +'<th style="padding:9px 16px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">Periodo</th>'
-    +'<th style="padding:9px 16px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">Total</th>'
-    +'</tr></thead><tbody>'+tableRows+'</tbody></table>'
-    +(incChips ? ('<div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-bottom:8px">Incluido en el paquete</div><div style="margin-bottom:20px">'+incChips+'</div>') : '')
-    +'<div style="background:#1c2d1a;border-radius:12px;padding:20px 24px;color:#fff;margin-bottom:8px">'
-    +'<div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700"><span>Total cuota mensual</span><span>'+finalAmt+'</span></div>'
-    +'</div>'
-    +'</div>'
-    +'<div style="background:#062A17;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;">'
-    +'<div style="display:flex;align-items:center;gap:14px;">'
-    + UTEL_LOGO_SVG.replace('__H__','28')
-    +'<div style="width:1px;height:28px;background:rgba(255,255,255,.15);"></div>'
-    +'<div><div style="font-size:11px;color:rgba(255,255,255,.8);font-weight:500;">UTEL &middot; '+esc(PAIS_NOMBRE)+'</div><div style="font-size:10px;color:rgba(255,255,255,.4);">utel.edu.mx</div></div>'
-    +'</div>'
-    +'<div style="font-size:10px;color:rgba(255,255,255,.35);max-width:280px;text-align:right;line-height:1.5;font-style:italic">Simulador de precio de colegiaturas. Valores orientativos sujetos a cambios.</div>'
-    +'</div>'
-    +'</div></body></html>';
-
-  var win = window.open('', '_blank', 'width=800,height=700');
-  if(!win){ alert('El navegador bloqueó la ventana del resumen. Permití pop-ups para este sitio e intentá de nuevo.'); return; }
-  win.document.write(html);
-  win.document.close();
-  win.focus();
-  setTimeout(function(){ win.print(); }, 400);
-}
-
-/* ==================== ACCESORIOS ==================== */
-function accesoriosDisponiblesParaNivel(){
-  if(!state.carrera) return [];
-  return ACCESORIOS.filter(function(a){
-    if(a.id === 'ucamp' && state.ucampAuto) return false; // ya se muestra aparte como incluido automatico
-    return a.precios && a.precios[state.carrera.nivel] != null;
-  });
-}
-
-function renderAccesorios(){
-  var wrap = g('accWrap');
-  wrap.innerHTML = '';
-  var disponibles = accesoriosDisponiblesParaNivel();
-
-  if(disponibles.length === 0){
-    wrap.innerHTML = '<div class="notice">Los precios de accesorios para este país estarán disponibles próximamente.</div>';
-    return;
-  }
-
-  var nivel = state.carrera.nivel;
-  var maxCert = nivel === 'Licenciatura' ? 2 : 1;
-
-  var porGrupo = {};
-  disponibles.forEach(function(a){
-    if(!porGrupo[a.grupo]) porGrupo[a.grupo] = [];
-    porGrupo[a.grupo].push(a);
-  });
-
-  var courseraSelected = !!state.seleccion['coursera'];
-  var idiomaSeleccionado = IDIOMA_IDS.filter(function(id){ return state.seleccion[id]; })[0] || null;
-  var certSeleccionadas = CERT_IDS.filter(function(id){ return state.seleccion[id]; });
-  var experienciaSeleccionada = EXPERIENCIA_IDS.filter(function(id){ return state.seleccion[id]; })[0] || null;
-  var welbePremiumSelected = !!state.seleccion['welbe_premium'];
-  var titulacionSelected = !!state.seleccion['tit'];
-  var titulo50Selected = !!state.seleccion['titulo50'];
-
-  var section = document.createElement('div');
-  section.className = 'acc-section';
-  var title = document.createElement('div');
-  title.className = 'acc-section-title';
-  title.textContent = 'Accesorios';
-  section.appendChild(title);
-
-  Object.keys(porGrupo).forEach(function(grupo){
-    var groupDiv = document.createElement('div');
-    groupDiv.className = 'acc-group';
-    var label = document.createElement('div');
-    label.className = 'acc-group-label';
-    label.textContent = grupo;
-    groupDiv.appendChild(label);
-    var chips = document.createElement('div');
-    chips.className = 'acc-chips';
-
-    porGrupo[grupo].forEach(function(a){
-      var precio = a.precios[nivel];
-      var chip = document.createElement('div');
-      var isSelected = !!state.seleccion[a.id];
-      var isIncludedFixed = a.incluido; // ej. Voxy incluido de base
-      var blocked = false;
-      var replacedLabel = null;
-
-      // Reglas de bloqueo / reemplazo
-      if(a.id === 'voxy'){
-        if(idiomaSeleccionado){ replacedLabel = 'Reemplazado'; }
-      }
-      if(a.id === 'welbe'){
-        if(welbePremiumSelected){ replacedLabel = 'Reemplazado por Premium'; }
-      }
-      if(CERT_IDS.indexOf(a.id) !== -1 && a.id !== 'coursera'){
-        if(courseraSelected) blocked = true;
-        else if(!isSelected && certSeleccionadas.length >= maxCert) blocked = true;
-      }
-      if(a.id === 'coursera'){
-        if(!isSelected && certSeleccionadas.length >= maxCert && maxCert <= certSeleccionadas.length) {
-          // coursera cuenta como cert también
-        }
-      }
-      if(IDIOMA_IDS.indexOf(a.id) !== -1){
-        if(!isSelected && idiomaSeleccionado) blocked = true;
-      }
-      if(EXPERIENCIA_IDS.indexOf(a.id) !== -1){
-        if(!isSelected && experienciaSeleccionada) blocked = true;
-      }
-      if(a.id === 'titulo50' && titulacionSelected) blocked = true;
-      if(a.id === 'tit' && titulo50Selected) blocked = true;
-
-      var cls = 'chip';
-      if(isIncludedFixed && !replacedLabel) cls += ' included';
-      else if(isSelected) cls += ' selected';
-      else if(blocked) cls += ' blocked';
-      else cls += ' clickable';
-
-      chip.className = cls;
-      var priceLabel = precio === 0 ? 'incluido' : fmt(precio);
-      chip.innerHTML = '<span class="chip-check"></span><span class="chip-name">'+esc(a.nombre)+'</span><span class="chip-price">'+(replacedLabel?replacedLabel:priceLabel)+'</span>';
-
-      if(!isIncludedFixed && !blocked){
-        chip.addEventListener('click', function(){
-          toggleAccesorio(a.id);
-        });
-      }
-      chips.appendChild(chip);
-    });
-
-    groupDiv.appendChild(chips);
-    section.appendChild(groupDiv);
-  });
-
-  // U-Camp automático (si tiene precio para este país+nivel)
-  var ucamp = ACCESORIOS.filter(function(a){ return a.id === 'ucamp'; })[0];
-  if(state.ucampAuto){
-    var ucampDiv = document.createElement('div');
-    ucampDiv.className = 'acc-group';
-    var lbl = document.createElement('div');
-    lbl.className = 'acc-group-label';
-    lbl.textContent = 'Plataforma';
-    ucampDiv.appendChild(lbl);
-    var chipsWrap = document.createElement('div');
-    chipsWrap.className = 'acc-chips';
-    var chip = document.createElement('div');
-    if(ucamp && ucamp.precios && ucamp.precios[nivel] != null){
-      chip.className = 'chip included';
-      chip.innerHTML = '<span class="chip-check"></span><span class="chip-name">U-Camp</span><span class="chip-price">incluido</span>';
-    } else {
-      chip.className = 'chip included';
-      chip.innerHTML = '<span class="chip-check"></span><span class="chip-name">U-Camp</span><span class="chip-price">incluido próximamente</span>';
-    }
-    chipsWrap.appendChild(chip);
-    ucampDiv.appendChild(chipsWrap);
-    section.appendChild(ucampDiv);
-  }
-
-  wrap.appendChild(section);
-}
-
-function toggleAccesorio(id){
-  if(state.seleccion[id]){
-    delete state.seleccion[id];
-  } else {
-    // Al seleccionar coursera, limpiar otras certificaciones
-    if(id === 'coursera'){
-      CERT_IDS.forEach(function(c){ if(c !== 'coursera') delete state.seleccion[c]; });
-    }
-    if(id === 'welbe_premium'){ delete state.seleccion['welbe']; }
-    if(id === 'tit'){ delete state.seleccion['titulo50']; }
-    if(id === 'titulo50'){ delete state.seleccion['tit']; }
-    if(IDIOMA_IDS.indexOf(id) !== -1){
-      IDIOMA_IDS.forEach(function(l){ if(l !== id) delete state.seleccion[l]; });
-    }
-    if(EXPERIENCIA_IDS.indexOf(id) !== -1){
-      EXPERIENCIA_IDS.forEach(function(e){ if(e !== id) delete state.seleccion[e]; });
-    }
-    state.seleccion[id] = true;
-  }
-  render();
-}
-
-function getAccTotal(){
-  if(!state.carrera) return 0;
-  var nivel = state.carrera.nivel;
-  var total = 0;
-  Object.keys(state.seleccion).forEach(function(id){
-    var a = ACCESORIOS.filter(function(x){ return x.id === id; })[0];
-    if(a && a.precios && a.precios[nivel] != null){
-      total += a.precios[nivel];
-    }
-  });
-  return total;
-}
-
-/* ==================== TOTALES ==================== */
-function renderTotales(row){
-  var accTotal = getAccTotal();
-  var base = row.pagos && row.pagos.length ? row.pagos[row.pagos.length-1] : 0;
-  var totalSection = g('totalSection');
-  var totalRows = g('totalRows');
-  totalRows.innerHTML = '';
-  if(accTotal === 0){
-    totalSection.style.display = 'none';
-    return;
-  }
-  totalSection.style.display = 'block';
-  var r1 = document.createElement('div');
-  r1.className = 'total-row base';
-  r1.innerHTML = '<span>Colegiatura (mensualidad recurrente)</span><span>'+fmt(base)+'</span>';
-  var r2 = document.createElement('div');
-  r2.className = 'total-row acc-line';
-  r2.innerHTML = '<span>Accesorios seleccionados</span><span>+'+fmt(accTotal)+'</span>';
-  var r3 = document.createElement('div');
-  r3.className = 'total-row final';
-  r3.innerHTML = '<span>Total mensual</span><span>'+fmt(base+accTotal)+'</span>';
-  totalRows.appendChild(r1);
-  totalRows.appendChild(r2);
-  totalRows.appendChild(r3);
-}
-
-/* ==================== DROPDOWN BUSCABLE ==================== */
-function makeSearchable(selId, onChangeFn) {
-  var orig = g(selId);
-  if(!orig || orig.parentNode.classList.contains('ss-wrap')) return;
-  var wrap = document.createElement('div'); wrap.className = 'ss-wrap';
-  orig.parentNode.insertBefore(wrap, orig); wrap.appendChild(orig); orig.style.display = 'none';
-  var input = document.createElement('input'); input.type = 'text'; input.className = 'ss-input'; input.placeholder = 'Buscar carrera...'; input.autocomplete = 'off';
-  var arrow = document.createElement('span'); arrow.className = 'ss-arrow'; arrow.textContent = '▾';
-  var dropdown = document.createElement('div'); dropdown.className = 'ss-dropdown';
-  wrap.appendChild(input); wrap.appendChild(arrow); wrap.appendChild(dropdown);
-  function getOptions() { var opts = []; for(var i=0;i<orig.options.length;i++) opts.push({value:orig.options[i].value, label:orig.options[i].textContent}); return opts; }
-  function renderDropdown(filter) {
-    dropdown.innerHTML = '';
-    var opts = getOptions();
-    var filtered = filter ? opts.filter(function(o){return o.label.toLowerCase().indexOf(filter.toLowerCase())>=0;}) : opts;
-    if(filtered.length===0){ var em = document.createElement('div'); em.className='ss-empty'; em.textContent='Sin resultados'; dropdown.appendChild(em); return; }
-    filtered.forEach(function(o){
-      var div = document.createElement('div'); div.className = 'ss-option' + (o.value===orig.value?' selected':''); div.textContent = o.label; div.setAttribute('data-value', o.value);
-      div.addEventListener('mousedown', function(e){ e.preventDefault(); orig.value = o.value; input.value = o.label; dropdown.classList.remove('open'); if(onChangeFn) onChangeFn(); });
-      dropdown.appendChild(div);
-    });
-  }
-  if(orig.options[orig.selectedIndex]) input.value = orig.options[orig.selectedIndex].textContent;
-  input.addEventListener('focus', function(){ input.value = ''; renderDropdown(''); dropdown.classList.add('open'); });
-  input.addEventListener('input', function(){ renderDropdown(input.value); dropdown.classList.add('open'); });
-  input.addEventListener('blur', function(){ setTimeout(function(){ dropdown.classList.remove('open'); if(orig.options[orig.selectedIndex]) input.value = orig.options[orig.selectedIndex].textContent; }, 150); });
-  arrow.addEventListener('mousedown', function(e){ e.preventDefault(); if(dropdown.classList.contains('open')){ dropdown.classList.remove('open'); input.blur(); } else { input.focus(); } });
 }
 </script>
+</body>
+</html>

@@ -37,13 +37,13 @@ BUILD_VERSION = '2026070801'
 # y nombre exacto de columna en el bloque de accesorios (grupo de a 3: Lic/Maestria/Doctorado)
 # campus = cod_campus del Excel de fechas (México es UTL)
 PAISES = [
-    {'slug': 'peru',         'nombre': 'Perú',           'clave': 'UTELPER2026*', 'csv_pais': 'Peru',         'campus': 'PER'},
-    {'slug': 'colombia',     'nombre': 'Colombia',       'clave': 'UTELCOL2026*', 'csv_pais': 'Colombia',     'campus': 'COL'},
-    {'slug': 'ecuador',      'nombre': 'Ecuador',        'clave': 'UTELECU2026*', 'csv_pais': 'Ecuador',      'campus': 'ECU'},
-    {'slug': 'r-dominicana', 'nombre': 'República Dominicana', 'clave': 'UTELDOM2026*', 'csv_pais': 'R.Dominicana', 'campus': 'DOM'},
-    {'slug': 'el-salvador',  'nombre': 'El Salvador',    'clave': 'UTELSLV2026*', 'csv_pais': 'El Salvador',  'campus': 'SAL'},
-    {'slug': 'guatemala',    'nombre': 'Guatemala',      'clave': 'UTELGTM2026*', 'csv_pais': 'Guatemala',    'campus': 'GUA'},
-    {'slug': 'usa',          'nombre': 'Estados Unidos', 'clave': 'UTELUSA2026*', 'csv_pais': 'USA',          'campus': 'USA'},
+    {'slug': 'peru',         'nombre': 'Perú',           'csv_pais': 'Peru',         'campus': 'PER'},
+    {'slug': 'colombia',     'nombre': 'Colombia',       'csv_pais': 'Colombia',     'campus': 'COL'},
+    {'slug': 'ecuador',      'nombre': 'Ecuador',        'csv_pais': 'Ecuador',      'campus': 'ECU'},
+    {'slug': 'r-dominicana', 'nombre': 'República Dominicana', 'csv_pais': 'R.Dominicana', 'campus': 'DOM'},
+    {'slug': 'el-salvador',  'nombre': 'El Salvador',    'csv_pais': 'El Salvador',  'campus': 'SAL'},
+    {'slug': 'guatemala',    'nombre': 'Guatemala',      'csv_pais': 'Guatemala',    'campus': 'GUA'},
+    {'slug': 'usa',          'nombre': 'Estados Unidos', 'csv_pais': 'USA',          'campus': 'USA'},
 ]
 
 # Orden de columnas en el CSV de accesorios: Mexico, Peru, Colombia, Ecuador,
@@ -435,7 +435,44 @@ def leer_fechas():
     return out
 
 
-# -------------------- 5) GENERAR PAGINAS --------------------
+# -------------------- 5) CLAVES Y CIFRADO --------------------
+
+# Las claves NO van en el repo (es publico). Se leen de este archivo local,
+# que esta en .gitignore. Formato: {"peru": "...", "colombia": "...", ...}
+# (ver claves_internacional.example.json).
+CLAVES_PATH = os.path.join(BASE_DIR, 'claves_internacional.json')
+SHELL_TEMPLATE_PATH = os.path.join(BASE_DIR, 'templates', 'internacional_shell.html')
+ITERACIONES = 200000  # igual que Mexico (scripts/enc.py) y que la pantalla de acceso
+
+
+def leer_claves():
+    if not os.path.exists(CLAVES_PATH):
+        raise SystemExit('Falta %s. Copiá claves_internacional.example.json con ese nombre '
+                         'y poné una clave por pais.' % CLAVES_PATH)
+    with open(CLAVES_PATH, encoding='utf-8') as f:
+        claves = json.load(f)
+    faltan = [p['slug'] for p in PAISES if not str(claves.get(p['slug']) or '').strip()]
+    if faltan:
+        raise SystemExit('Faltan claves para: %s' % ', '.join(faltan))
+    valores = [claves[p['slug']] for p in PAISES]
+    if len(set(valores)) != len(valores):
+        raise SystemExit('Hay paises con la misma clave; cada uno tiene que tener la suya.')
+    return claves
+
+
+def cifrar(texto, clave):
+    """AES-256-GCM con clave derivada por PBKDF2-SHA256. Devuelve base64 de
+    salt(16) + iv(12) + texto cifrado, el formato que lee la pantalla de acceso."""
+    import base64
+    import hashlib
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    salt, iv = os.urandom(16), os.urandom(12)
+    key = hashlib.pbkdf2_hmac('sha256', clave.strip().encode('utf-8'), salt, ITERACIONES, 32)
+    ct = AESGCM(key).encrypt(iv, texto.encode('utf-8'), None)
+    return base64.b64encode(salt + iv + ct).decode('ascii')
+
+
+# -------------------- 6) GENERAR PAGINAS --------------------
 
 def build():
     catalogo, excluidos_total, excluidos_detalle = leer_catalogo()
@@ -444,8 +481,15 @@ def build():
     fechas_por_campus = leer_fechas()
     claves_catalogo = set(p['clave'][3:] for p in catalogo if len(p['clave']) > 3)
 
+    claves = leer_claves()
+
     with open(TEMPLATE_PATH, encoding='utf-8') as f:
         template = f.read()
+    with open(SHELL_TEMPLATE_PATH, encoding='utf-8') as f:
+        shell = f.read()
+    logo = logo_utel_svg(template, 40)
+    template = template.replace('__UTEL_LOGO__', logo)
+    shell = shell.replace('__UTEL_LOGO__', logo)
 
     catalogo_json = json.dumps(catalogo, ensure_ascii=False)
 
@@ -464,7 +508,10 @@ def build():
 
         html = template
         html = html.replace('__PAIS_NOMBRE__', pais_cfg['nombre'])
-        html = html.replace('__PAIS_CLAVE__', pais_cfg['clave'])
+        html = html.replace('__PAIS_BANDERA__', bandera_svg(slug))
+        # La clave ya se pide en la pantalla de acceso que descifra la pagina;
+        # adentro no hay un segundo login (PWD=null lo desactiva).
+        html = html.replace("var PWD='__PAIS_CLAVE__'", 'var PWD=null')
         html = html.replace('__BUILD_VERSION__', BUILD_VERSION)
         html = html.replace('__CATALOGO_JSON__', catalogo_json)
         html = html.replace('__PRECIOS_JSON__', json.dumps(precios_pais, ensure_ascii=False))
@@ -474,9 +521,14 @@ def build():
 
         out_dir_pais = os.path.join(OUT_DIR, slug)
         os.makedirs(out_dir_pais, exist_ok=True)
+        # Se publica solo la pantalla de acceso (index.html) y la calculadora
+        # cifrada con la clave del pais (app.enc), igual que Mexico.
+        with open(os.path.join(out_dir_pais, 'app.enc'), 'w', encoding='ascii') as f:
+            f.write(cifrar(html, claves[slug]))
         out_path = os.path.join(out_dir_pais, 'index.html')
         with open(out_path, 'w', encoding='utf-8') as f:
-            f.write(html)
+            f.write(shell.replace('__PAIS_NOMBRE__', pais_cfg['nombre'])
+                         .replace('__PAIS_BANDERA__', bandera_svg(slug)))
 
         reporte.append({
             'pais': pais_cfg['nombre'],
@@ -488,7 +540,7 @@ def build():
             'path': out_path,
         })
 
-    generar_menu(reporte)
+    generar_menu(reporte, logo)
 
     print('=== CATALOGO ===')
     print('Incluidos:', len(catalogo), conteo_por_nivel)
@@ -501,21 +553,47 @@ def build():
 
 MENU_TEMPLATE_PATH = os.path.join(BASE_DIR, 'templates', 'internacional_menu.html')
 
+# Banderas en SVG (3:2). Simplificadas: sin escudos, solo el diseño de franjas
+# y un emblema central donde hace falta para distinguirlas.
+BANDERAS = {
+    'peru': '<rect width="10" height="20" fill="#D91023"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#D91023"/>',
+    'colombia': '<rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/>',
+    'ecuador': '<rect width="30" height="10" fill="#FFDD00"/><rect y="10" width="30" height="5" fill="#034EA2"/><rect y="15" width="30" height="5" fill="#ED1C24"/><ellipse cx="15" cy="10" rx="2.6" ry="3.2" fill="#6C8EBF" stroke="#7A4A12" stroke-width=".8"/>',
+    'r-dominicana': '<rect width="30" height="20" fill="#fff"/><rect width="13" height="8.5" fill="#002D62"/><rect x="17" width="13" height="8.5" fill="#CE1126"/><rect y="11.5" width="13" height="8.5" fill="#CE1126"/><rect x="17" y="11.5" width="13" height="8.5" fill="#002D62"/><circle cx="15" cy="10" r="1.3" fill="#1C7A3E"/>',
+    'el-salvador': '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#0047AB"/><rect y="13.33" width="30" height="6.67" fill="#0047AB"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#D4A017" stroke-width=".9"/>',
+    'guatemala': '<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#4997D0"/><rect x="20" width="10" height="20" fill="#4997D0"/><circle cx="15" cy="10" r="2.4" fill="none" stroke="#3E8E41" stroke-width="1"/>',
+    'usa': '<rect width="30" height="20" fill="#B22234"/>' + ''.join(
+        '<rect y="%.3f" width="30" height="1.538" fill="#fff"/>' % (1.538 * (2 * i + 1)) for i in range(6))
+        + '<rect width="12" height="10.77" fill="#3C3B6E"/>' + ''.join(
+        '<circle cx="%.1f" cy="%.1f" r=".45" fill="#fff"/>' % (1.5 + 2.25 * x, 1.4 + 2 * y) for y in range(5) for x in range(5)),
+}
 
-def generar_menu(reporte):
+
+def bandera_svg(slug):
+    return ('<svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandera">'
+            + BANDERAS[slug] + '</svg>')
+
+
+def logo_utel_svg(template, alto):
+    """Toma el logo blanco de UTEL que ya usa la plantilla (UTEL_LOGO_SVG)."""
+    m = re.search(r"var UTEL_LOGO_SVG = '(<svg.*?</svg>)';", template, re.S)
+    return m.group(1).replace('__H__', str(alto)) if m else 'UTEL'
+
+
+def generar_menu(reporte, logo):
     """Genera internacional/index.html: menu con una tarjeta por pais.
     No muestra claves; cada calculadora pide la suya."""
     with open(MENU_TEMPLATE_PATH, encoding='utf-8') as f:
-        menu = f.read()
+        menu = f.read().replace('__UTEL_LOGO__', logo)
     por_slug = {r['slug']: r for r in reporte}
     tarjetas = []
     for p in sorted(PAISES, key=lambda x: x['nombre']):
         r = por_slug.get(p['slug'], {})
         tarjetas.append(
-            '    <a class="card" href="%s/"><span class="code">%s</span>'
+            '    <a class="card" href="%s/"><span class="flag">%s</span>'
             '<span><span class="name">%s</span><span class="meta" style="display:block">%d programas con fechas de inicio</span></span>'
             '<span class="arrow">&rsaquo;</span></a>'
-            % (p['slug'], p['campus'], p['nombre'], r.get('programas_con_fechas', 0)))
+            % (p['slug'], bandera_svg(p['slug']), p['nombre'], r.get('programas_con_fechas', 0)))
     menu = menu.replace('__PAISES_HTML__', '\n'.join(tarjetas))
     menu = menu.replace('__FECHA_BUILD__', datetime.date.today().strftime('%d/%m/%Y'))
     with open(os.path.join(OUT_DIR, 'index.html'), 'w', encoding='utf-8') as f:

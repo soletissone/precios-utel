@@ -10,32 +10,34 @@
 :root{--bg:#f4f5f7;--sf:#fff;--bd:rgba(0,0,0,.09);--ac:#06ba06;--ac2:#1c2d1a;--tx:#1c2d1a;--mu:#6b7280;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
-header{background:linear-gradient(135deg,#0a2010 0%,#0d3515 60%,#0f4a1a 100%);border-bottom:2px solid rgba(6,186,6,.25);padding:28px 24px;color:#fff}
-.hw{max-width:880px;margin:0 auto}
-.logo{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--ac);text-transform:uppercase;margin-bottom:8px}
-h1{font-size:24px;font-weight:700;margin-bottom:6px}
-.sub{font-size:14px;color:rgba(255,255,255,.7)}
+/* Header común de las calculadoras internacionales (pantalla de clave, menú y calculadora) */
+.hdr{background:linear-gradient(135deg,#0a2010 0%,#0d3515 60%,#0f4a1a 100%);border-bottom:2px solid rgba(6,186,6,.25);box-shadow:0 2px 16px rgba(0,0,0,.35);padding:12px 24px;display:flex;align-items:center;gap:18px;min-height:84px;color:#fff}
+.hdr-logo svg{height:40px;width:auto;display:block}
+.hdr-sep{width:1px;height:46px;background:rgba(255,255,255,.2);flex-shrink:0}
+.hdr-pais{min-width:0}
+.hdr-pais small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6ee87a}
+.hdr-pais strong{display:block;font-size:30px;font-weight:800;line-height:1.1}
+@media(max-width:600px){.hdr{gap:12px;padding:10px 16px;flex-wrap:wrap}.hdr-logo svg{height:28px}.hdr-sep{display:none}.hdr-pais strong{font-size:22px}}
 main{max-width:880px;margin:0 auto;padding:28px 24px 48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.intro{font-size:14px;color:var(--mu);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 a.card{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;text-decoration:none;color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.05);transition:border-color .15s,box-shadow .15s}
 a.card:hover,a.card:focus-visible{border-color:var(--ac);box-shadow:0 4px 16px rgba(6,186,6,.15);outline:none}
-.code{flex-shrink:0;width:46px;height:46px;border-radius:10px;background:var(--ac2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;letter-spacing:.05em}
+.flag svg{width:51px;height:34px;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .name{font-size:16px;font-weight:600}
 .meta{font-size:12px;color:var(--mu);margin-top:2px}
-.arrow{margin-left:auto;color:var(--ac);font-size:18px;font-weight:700}
+.arrow{margin-left:auto;color:var(--ac);font-size:20px;font-weight:700}
 .note{margin-top:24px;font-size:12px;color:var(--mu);line-height:1.6}
-@media (max-width:480px){h1{font-size:20px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="hw">
-    <div class="logo">UTEL · Internacional</div>
-    <h1>Calculadoras de precios por país</h1>
-    <div class="sub">Elegí el país. Cada calculadora pide su propia clave.</div>
-  </div>
+<header class="hdr">
+  <div class="hdr-logo">__UTEL_LOGO__</div>
+  <div class="hdr-sep"></div>
+  <div class="hdr-pais"><small>Calculadoras de precios</small><strong>Internacional</strong></div>
 </header>
 <main>
+  <p class="intro">Elegí el país. Cada calculadora pide su propia clave.</p>
   <div class="grid">
 __PAISES_HTML__
   </div>
