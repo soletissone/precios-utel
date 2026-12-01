@@ -728,6 +728,11 @@ primer y segundo nivel de atención</option><option value="Actualización en urg
             <option value="esc2">Escalonado 2 (mes 1: $699, mes 2: $1.199)</option>
           </select>
         </div>
+        <div class="fg"><label>Inicio</label>
+          <select id="dip-fecha" onchange="setSELInicio('dip',this.value);rDip()">
+            <option value="">— Seleccionar —</option>
+          </select>
+        </div>
       </div>
       <div class="ib" id="dipinfo"></div>
       <div class="tw"><table>
@@ -4644,7 +4649,8 @@ function rDip(){
   var data = DIP_PRICES[dur][dur==='6m'?'esc1':varnt];
   if(!data) return;
 
-  g('dipinfo').innerHTML='<span class="badge b-mod">Diplomado '+dur+'</span> <span style="color:var(--mu);font-size:12px">'+prog+'</span>';
+  var fechaBadgeDip=SEL_INICIO['dip']?'<span class="dur-badge">📅 Inicio: '+SEL_INICIO['dip']+'</span>':'';
+  g('dipinfo').innerHTML='<span class="badge b-mod">Diplomado '+dur+'</span> <span style="color:var(--mu);font-size:12px">'+prog+'</span>'+fechaBadgeDip;
 
   var tb=g('dipbody'); tb.innerHTML='';
   for(var i=0;i<data.p.length;i++){
@@ -5173,6 +5179,7 @@ function setSELInicio(sec, val){
   if(sec==='lic') rL();
   else if(sec==='mae'||sec==='ms'){ rM(); }
   else if(sec==='doc') rD();
+  else if(sec==='dip') rDip();
   else if(sec==='hib') rHIB();
 }
 
