@@ -4115,19 +4115,6 @@ function isPromoFlash(progName){
   if(!progName) return false;
   var activa = !PROMO_FLASH_FIN || new Date() <= PROMO_FLASH_FIN;
   if(!activa) return false;
-  // A partir del 25/11/2026, promo activa para todos salvo Claustro y alianzas
-  if(new Date() >= new Date(2026,10,25)){
-    if(CLAUSTRO_PROGS && CLAUSTRO_PROGS.indexOf(progName)>=0) return false;
-    var _licCat=CATALOG['LICENCIATURA']||[];
-    for(var _ci=0;_ci<_licCat.length;_ci++){
-      if(_licCat[_ci].p===progName){
-        var _v=_licCat[_ci].v;
-        if(_v==='uve'||_v==='unica'||_v==='unag'||_licCat[_ci].ali===1) return false;
-        break;
-      }
-    }
-    return true;
-  }
   return PROMO_FLASH_PROGS.some(function(p){ return p.toLowerCase()===progName.toLowerCase(); });
 }
 
