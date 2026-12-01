@@ -11,7 +11,9 @@ este script, se regeneran los 7 archivos con los datos nuevos.
 
 NO toca Documents/precios-utel/index.html (Mexico, produccion).
 """
+import argparse
 import csv
+import datetime
 import json
 import os
 import re
@@ -24,19 +26,24 @@ OUT_DIR = os.path.join(BASE_DIR, 'internacional')
 CONSOLIDADO_CSV = os.path.join(DATOS_DIR, 'consolidado_programas.csv')
 RESUMEN_CSV = os.path.join(DATOS_DIR, 'resumen_precios_internacional.csv')
 ACCESORIOS_CSV = os.path.join(DATOS_DIR, 'precio_accesorios.csv')
+# Fechas de inicio por campus. Se genera desde el Excel "CONFIGURACIÓN DE FECHAS"
+# (la misma base de la que salen las fechas de México) con:
+#   python scripts/build_internacional.py --fechas "ruta/CONFIGURACIÓN DE FECHAS.xlsx"
+FECHAS_CSV = os.path.join(DATOS_DIR, 'fechas_inicio.csv')
 
 BUILD_VERSION = '2026070801'
 
 # slug, nombre para mostrar, clave de acceso, nombre exacto en columna "Pais" del CSV de precios,
 # y nombre exacto de columna en el bloque de accesorios (grupo de a 3: Lic/Maestria/Doctorado)
+# campus = cod_campus del Excel de fechas (México es UTL)
 PAISES = [
-    {'slug': 'peru',         'nombre': 'Perú',           'clave': 'UTELPER2026*', 'csv_pais': 'Peru'},
-    {'slug': 'colombia',     'nombre': 'Colombia',       'clave': 'UTELCOL2026*', 'csv_pais': 'Colombia'},
-    {'slug': 'ecuador',      'nombre': 'Ecuador',        'clave': 'UTELECU2026*', 'csv_pais': 'Ecuador'},
-    {'slug': 'r-dominicana', 'nombre': 'República Dominicana', 'clave': 'UTELDOM2026*', 'csv_pais': 'R.Dominicana'},
-    {'slug': 'el-salvador',  'nombre': 'El Salvador',    'clave': 'UTELSLV2026*', 'csv_pais': 'El Salvador'},
-    {'slug': 'guatemala',    'nombre': 'Guatemala',      'clave': 'UTELGTM2026*', 'csv_pais': 'Guatemala'},
-    {'slug': 'usa',          'nombre': 'Estados Unidos', 'clave': 'UTELUSA2026*', 'csv_pais': 'USA'},
+    {'slug': 'peru',         'nombre': 'Perú',           'clave': 'UTELPER2026*', 'csv_pais': 'Peru',         'campus': 'PER'},
+    {'slug': 'colombia',     'nombre': 'Colombia',       'clave': 'UTELCOL2026*', 'csv_pais': 'Colombia',     'campus': 'COL'},
+    {'slug': 'ecuador',      'nombre': 'Ecuador',        'clave': 'UTELECU2026*', 'csv_pais': 'Ecuador',      'campus': 'ECU'},
+    {'slug': 'r-dominicana', 'nombre': 'República Dominicana', 'clave': 'UTELDOM2026*', 'csv_pais': 'R.Dominicana', 'campus': 'DOM'},
+    {'slug': 'el-salvador',  'nombre': 'El Salvador',    'clave': 'UTELSLV2026*', 'csv_pais': 'El Salvador',  'campus': 'SAL'},
+    {'slug': 'guatemala',    'nombre': 'Guatemala',      'clave': 'UTELGTM2026*', 'csv_pais': 'Guatemala',    'campus': 'GUA'},
+    {'slug': 'usa',          'nombre': 'Estados Unidos', 'clave': 'UTELUSA2026*', 'csv_pais': 'USA',          'campus': 'USA'},
 ]
 
 # Orden de columnas en el CSV de accesorios: Mexico, Peru, Colombia, Ecuador,
@@ -207,6 +214,9 @@ def leer_catalogo():
             'nombre': nombre,
             'nivel': nivel,
             'tier': tier_final,
+            # clave de México (ej. UTLLICFFED); sin las 3 letras de campus identifica
+            # al programa en el Excel de fechas de cualquier país
+            'clave': row[12].strip() if len(row) > 12 else '',
         })
 
     return incluidos, excluidos_total, excluidos_detalle
@@ -386,12 +396,53 @@ def leer_accesorios():
     return resultado
 
 
-# -------------------- 4) GENERAR PAGINAS --------------------
+# -------------------- 4) FECHAS DE INICIO --------------------
+
+def generar_fechas_csv(xlsx_path):
+    """Lee el Excel de configuracion de fechas (columnas: cod_campus, cod_nivel,
+    cod_programa, periodo, parte periodo, nombre campus, nivel, nombre programa,
+    fecha inicio, fecha fin) y guarda en FECHAS_CSV las fechas de inicio futuras
+    de los campus internacionales, por programa sin prefijo de campus."""
+    import openpyxl
+    campus = set(p['campus'] for p in PAISES)
+    hoy = datetime.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    fechas = {}
+    ws = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True).worksheets[0]
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        if len(r) < 9 or r[0] not in campus or not r[2]:
+            continue
+        f = r[8]
+        if not isinstance(f, datetime.datetime) or f < hoy:
+            continue
+        fechas.setdefault((r[0], str(r[2])[3:]), set()).add(f.date())
+    with open(FECHAS_CSV, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(['campus', 'programa', 'fecha_inicio'])
+        for (c, prog) in sorted(fechas):
+            for d in sorted(fechas[(c, prog)]):
+                w.writerow([c, prog, d.strftime('%d/%m/%Y')])
+    print('Fechas de inicio:', sum(len(v) for v in fechas.values()), 'filas ->', FECHAS_CSV)
+
+
+def leer_fechas():
+    """campus -> {programa sin prefijo: [dd/mm/aaaa, ...]}"""
+    out = {}
+    if not os.path.exists(FECHAS_CSV):
+        return out
+    with open(FECHAS_CSV, encoding='utf-8', newline='') as fh:
+        for row in csv.DictReader(fh):
+            out.setdefault(row['campus'], {}).setdefault(row['programa'], []).append(row['fecha_inicio'])
+    return out
+
+
+# -------------------- 5) GENERAR PAGINAS --------------------
 
 def build():
     catalogo, excluidos_total, excluidos_detalle = leer_catalogo()
     grilla_por_pais, ambiguas_por_pais = leer_grilla_precios()
     accesorios_por_pais = leer_accesorios()
+    fechas_por_campus = leer_fechas()
+    claves_catalogo = set(p['clave'][3:] for p in catalogo if len(p['clave']) > 3)
 
     with open(TEMPLATE_PATH, encoding='utf-8') as f:
         template = f.read()
@@ -418,6 +469,8 @@ def build():
         html = html.replace('__CATALOGO_JSON__', catalogo_json)
         html = html.replace('__PRECIOS_JSON__', json.dumps(precios_pais, ensure_ascii=False))
         html = html.replace('__ACCESORIOS_JSON__', json.dumps(accesorios_pais, ensure_ascii=False))
+        inicios_pais = {k: v for k, v in fechas_por_campus.get(pais_cfg['campus'], {}).items() if k in claves_catalogo}
+        html = html.replace('__INICIOS_JSON__', json.dumps(inicios_pais, ensure_ascii=False))
 
         out_dir_pais = os.path.join(OUT_DIR, slug)
         os.makedirs(out_dir_pais, exist_ok=True)
@@ -431,6 +484,7 @@ def build():
             'filas_precio': len(precios_pais),
             'combinaciones_ambiguas_omitidas': ambiguas_por_pais.get(csv_pais, 0),
             'accesorios_con_precio': len(accesorios_pais),
+            'programas_con_fechas': len(inicios_pais),
             'path': out_path,
         })
 
@@ -444,4 +498,9 @@ def build():
 
 
 if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description='Genera las calculadoras internacionales.')
+    ap.add_argument('--fechas', help='Excel "CONFIGURACIÓN DE FECHAS" para actualizar las fechas de inicio antes de armar')
+    args = ap.parse_args()
+    if args.fechas:
+        generar_fechas_csv(args.fechas)
     build()

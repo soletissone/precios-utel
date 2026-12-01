@@ -110,6 +110,10 @@ td{padding:9px 14px;vertical-align:middle}
         <label>Antigüedad del lead</label>
         <select id="selAntig" onchange="onAntigChange()"></select>
       </div>
+      <div class="fg">
+        <label>Fecha de inicio</label>
+        <select id="selInicio" onchange="onInicioChange()"></select>
+      </div>
       <div class="fg" id="fgEqusa" style="display:none">
         <label>¿Con equivalencia de título en USA?</label>
         <select id="selEqusa" onchange="onEqusaChange()">
@@ -185,6 +189,10 @@ var PAIS_NOMBRE = '__PAIS_NOMBRE__';
 var CATALOGO = __CATALOGO_JSON__;      // catálogo completo de carreras (no es sensible)
 var PRECIOS = __PRECIOS_JSON__;        // grilla de precios SOLO de este país
 var ACCESORIOS = __ACCESORIOS_JSON__;  // accesorios SOLO de este país (puede venir vacío)
+// Fechas de inicio del campus de este país, por clave de programa sin el prefijo de campus
+// (ej. "LICFFED"). Salen del Excel "CONFIGURACIÓN DE FECHAS", la misma base que usa México.
+var INICIOS = __INICIOS_JSON__;
+var CICLOS_ACTIVOS = 2; // cuántas fechas futuras se ofrecen (igual que México)
 
 var UCAMP_PROGRAMAS = [
   "LICENCIATURA EN INGENIERÍA INDUSTRIAL",
@@ -220,6 +228,7 @@ var state = {
   jornada: null,
   antig: null,
   equsa: false,
+  inicio: null,
   seleccion: {}, // id accesorio -> true
   ucampAuto: false
 };
@@ -244,7 +253,43 @@ function onCarreraChange(){
   var idx = parseInt(g('selCarrera').value);
   state.carrera = CATALOGO[idx] || null;
   state.seleccion = {};
+  rebuildInicioOptions();
   rebuildJornadaOptions();
+}
+
+/* ==================== FECHA DE INICIO ==================== */
+function parseFecha(d){ var p=d.split('/'); return new Date(+p[2], +p[1]-1, +p[0]); }
+function fechasFuturas(){
+  if(!state.carrera || !state.carrera.clave) return [];
+  var dates = INICIOS[state.carrera.clave.slice(3)] || [];
+  var hoy = new Date(); hoy.setHours(0,0,0,0);
+  return dates.filter(function(d){ return parseFecha(d) >= hoy; })
+    .sort(function(a,b){ return parseFecha(a) - parseFecha(b); })
+    .slice(0, CICLOS_ACTIVOS);
+}
+function rebuildInicioOptions(){
+  var sel = g('selInicio');
+  var fechas = fechasFuturas();
+  sel.innerHTML = '';
+  if(!fechas.length){
+    sel.innerHTML = '<option value="">Sin fechas en este campus</option>';
+    sel.disabled = true;
+    state.inicio = null;
+    return;
+  }
+  sel.disabled = false;
+  sel.innerHTML = '<option value="">— Seleccionar fecha de inicio —</option>';
+  fechas.forEach(function(d){
+    var opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    sel.appendChild(opt);
+  });
+  if(fechas.indexOf(state.inicio) === -1) state.inicio = null;
+  sel.value = state.inicio || '';
+}
+function onInicioChange(){
+  state.inicio = g('selInicio').value || null;
+  render();
 }
 
 function rebuildJornadaOptions(){
@@ -374,6 +419,7 @@ function render(){
   g('biInfo').innerHTML =
     '<span><strong>Carrera:</strong> '+esc(state.carrera.nombre)+'</span>'+
     '<span><strong>Nivel:</strong> '+esc(state.carrera.nivel)+'</span>'+
+    (state.inicio ? '<span><strong>Inicio:</strong> '+esc(state.inicio)+'</span>' : '')+
     '<span><strong>Precio de lista:</strong> '+(row.precioLista!=null?fmt(row.precioLista):'no disponible')+'</span>'+
     '<span><strong>Paquete:</strong> '+esc(row.nombrePaquete||'no disponible')+'</span>';
 
@@ -477,6 +523,7 @@ function descargarResumen(){
     +'<div style="font-size:26px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px;">'+esc(state.carrera.nombre)+'</div>'
     +'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">'
     +'<span style="display:inline-block;background:#00B140;color:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700">'+esc(state.carrera.nivel)+'</span>'
+    +(state.inicio ? '<span style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:600">Inicio '+esc(state.inicio)+'</span>' : '')
     +'<span style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:600">&#9201; V&aacute;lido por 24 hs</span>'
     +'</div></div></div>'
     +'<div style="padding:24px 28px">'
