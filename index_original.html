@@ -40,7 +40,7 @@ body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-
 
 /* APP */
 #app{display:none}
-header{background:#0d2b0d;border-bottom:1px solid var(--bd);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;min-height:160px;position:relative}
+header{background:linear-gradient(135deg,#0a2010 0%,#0d3515 60%,#0f4a1a 100%);border-bottom:2px solid rgba(6,186,6,.25);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;min-height:72px;box-shadow:0 2px 16px rgba(0,0,0,.35)}
 .logo{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--ac);text-transform:uppercase}
 .ht{font-size:14px;font-weight:500}
 .out{font-size:12px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:5px 12px;cursor:pointer}
@@ -523,9 +523,9 @@ Si pudieras sumarle una habilidad a tu perfil hoy mismo, ¿qué elegirías?</div
   </div>
 
   <header>
-    <img src="assets/utel-white.png" alt="UTEL" style="height:80px;object-fit:contain">
-<div style="display:flex;align-items:center;gap:8px">
-      <span style="font-size:11px;background:rgba(255,255,255,.15);color:#fff;padding:4px 10px;border-radius:999px;font-weight:600" id="dom-indicator">Domiciliación <span id="dom-pct-header">5</span>%</span>
+    <img src="assets/utel-white.png" alt="UTEL" style="height:48px;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:11px;background:rgba(6,186,6,.18);color:#6ee87a;padding:4px 12px;border-radius:999px;font-weight:700;border:1px solid rgba(6,186,6,.3);letter-spacing:.03em" id="dom-indicator">Dom. <span id="dom-pct-header">5</span>%</span>
       <button class="out" onclick="logout()">Salir</button>
     </div>
   </header>
@@ -1055,6 +1055,40 @@ primer y segundo nivel de atención</option><option value="Actualización en urg
             <span class="toggle-slider"></span>
           </label>
         </div>
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-label">Deshabilitar Jornada Completa</div>
+            <div class="cfg-desc">Oculta la opción "Completa" en todos los selectores de jornada</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="cfg-completa">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="cfg-row" id="cfg-completa-exp-row" style="display:none">
+          <div>
+            <div class="cfg-label" style="font-size:12px;color:var(--mu)">Vence el (opcional)</div>
+            <div class="cfg-desc">Se reactiva automáticamente en esa fecha</div>
+          </div>
+          <input type="date" id="cfg-completa-exp" class="cfg-select" style="width:140px">
+        </div>
+        <div class="cfg-row">
+          <div>
+            <div class="cfg-label">Promo RMKT masiva (todos los LIC)</div>
+            <div class="cfg-desc">Activa lead RMKT 60d para todos los programas LIC, salvo Claustro y alianzas</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="cfg-rmkt-masiva">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="cfg-row" id="cfg-rmkt-masiva-exp-row" style="display:none">
+          <div>
+            <div class="cfg-label" style="font-size:12px;color:var(--mu)">Vence el (opcional)</div>
+            <div class="cfg-desc">Se desactiva automáticamente en esa fecha</div>
+          </div>
+          <input type="date" id="cfg-rmkt-masiva-exp" class="cfg-select" style="width:140px">
+        </div>
         <div class="cfg-row" style="margin-top:8px">
           <div>
             <div class="cfg-label">GitHub Token</div>
@@ -1510,6 +1544,10 @@ function isTit0Active(){
   return _mxDate() <= TIT0_EXPIRY;
 }
 var PLATZI_PREVIEW = true;    // habilitado
+var COMPLETA_DISABLED = false; // deshabilitar Jornada Completa globalmente
+var COMPLETA_EXP = null;       // vencimiento (string 'YYYY-MM-DD' o null)
+var RMKT_MASIVA = false;       // promo RMKT 60d para todos los LIC (excl. Claustro y alianzas)
+var RMKT_MASIVA_EXP = null;    // vencimiento (string 'YYYY-MM-DD' o null)
 var PLATZI_LAUNCH  = new Date('2026-06-01'); // activo
 function isPlatziVisible(){ return PLATZI_PREVIEW || new Date() >= PLATZI_LAUNCH; }
 
@@ -1548,11 +1586,16 @@ function _applyConfigData(data){
   if(data.tit0!==undefined && data.tit0!==TITULO_COSTO_0){TITULO_COSTO_0=data.tit0;changed=true;}
   if(data.tit0exp!==undefined && data.tit0exp!==TIT0_EXPIRY){TIT0_EXPIRY=data.tit0exp||null;changed=true;}
   if(data.plat!==undefined && data.plat!==PLATZI_PREVIEW){PLATZI_PREVIEW=data.plat;changed=true;}
+  if(data.compDis!==undefined && data.compDis!==COMPLETA_DISABLED){COMPLETA_DISABLED=data.compDis;changed=true;}
+  if(data.compExp!==undefined && data.compExp!==COMPLETA_EXP){COMPLETA_EXP=data.compExp||null;changed=true;}
+  if(data.rmktMasiva!==undefined && data.rmktMasiva!==RMKT_MASIVA){RMKT_MASIVA=data.rmktMasiva;changed=true;}
+  if(data.rmktMasivaExp!==undefined && data.rmktMasivaExp!==RMKT_MASIVA_EXP){RMKT_MASIVA_EXP=data.rmktMasivaExp||null;changed=true;}
   var badge=document.getElementById('dom-pct-header'); if(badge) badge.textContent=getEffectiveDom();
   var dom10=document.getElementById('dom10-global-banner'); if(dom10){ var _pkgAllDom=!(_activePkgFlags&&_activePkgFlags.dom===0); dom10.style.display=(_pkgAllDom&&getEffectiveDom()===10)?'flex':'none'; }
   if(changed){
-    localStorage.setItem('utel_cfg',JSON.stringify({dom:DOMICILIACION,domexp:DOM_EXPIRY,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY,plat:PLATZI_PREVIEW}));
+    localStorage.setItem('utel_cfg',JSON.stringify({dom:DOMICILIACION,domexp:DOM_EXPIRY,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY,plat:PLATZI_PREVIEW,compDis:COMPLETA_DISABLED,compExp:COMPLETA_EXP,rmktMasiva:RMKT_MASIVA,rmktMasivaExp:RMKT_MASIVA_EXP}));
     updateTituloCosto0();
+    if(typeof applyCompletaDisabled==='function') applyCompletaDisabled();
     rL();rM();rD();
   }
 }
@@ -1573,6 +1616,10 @@ function loadConfig(){
           if(c.tit0!==undefined) d.tit0=c.tit0;
           if(c.tit0exp!==undefined) d.tit0exp=c.tit0exp;
           if(c.plat!==undefined) d.plat=c.plat;
+          if(c.compDis!==undefined) d.compDis=c.compDis;
+          if(c.compExp!==undefined) d.compExp=c.compExp;
+          if(c.rmktMasiva!==undefined) d.rmktMasiva=c.rmktMasiva;
+          if(c.rmktMasivaExp!==undefined) d.rmktMasivaExp=c.rmktMasivaExp;
           _applyConfigData(d);
         }catch(e){}
       }
@@ -1581,13 +1628,13 @@ function loadConfig(){
 
 function saveConfig(){
   // Guardar en localStorage como respaldo
-  localStorage.setItem('utel_cfg',JSON.stringify({dom:DOMICILIACION,domexp:DOM_EXPIRY,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY,plat:PLATZI_PREVIEW}));
-  var payload={dom:DOMICILIACION,domexp:DOM_EXPIRY,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY,plat:PLATZI_PREVIEW};
+  localStorage.setItem('utel_cfg',JSON.stringify({dom:DOMICILIACION,domexp:DOM_EXPIRY,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY,plat:PLATZI_PREVIEW,compDis:COMPLETA_DISABLED,compExp:COMPLETA_EXP,rmktMasiva:RMKT_MASIVA,rmktMasivaExp:RMKT_MASIVA_EXP}));
+  var payload={dom:DOMICILIACION,domexp:DOM_EXPIRY,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY,plat:PLATZI_PREVIEW,compDis:COMPLETA_DISABLED,compExp:COMPLETA_EXP,rmktMasiva:RMKT_MASIVA,rmktMasivaExp:RMKT_MASIVA_EXP};
   var msgEl=document.getElementById('cfg-msg');
   // Actualizar config.json vía GitHub API (fuente de verdad para todos los usuarios)
   var ghToken=localStorage.getItem('utel_gh_token');
   if(ghToken){
-    var cfgContent=JSON.stringify({dom:DOMICILIACION,domexp:DOM_EXPIRY||null,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY||null,plat:PLATZI_PREVIEW},null,2);
+    var cfgContent=JSON.stringify({dom:DOMICILIACION,domexp:DOM_EXPIRY||null,tit0:TITULO_COSTO_0,tit0exp:TIT0_EXPIRY||null,plat:PLATZI_PREVIEW,compDis:COMPLETA_DISABLED,compExp:COMPLETA_EXP||null,rmktMasiva:RMKT_MASIVA,rmktMasivaExp:RMKT_MASIVA_EXP||null},null,2);
     fetch('https://api.github.com/repos/soletissone/precios-utel/contents/config.json',{headers:{'Authorization':'token '+ghToken}})
       .then(function(r){return r.json();})
       .then(function(info){
@@ -4110,8 +4157,42 @@ var PROMO_FLASH_PROGS = [
 ];
 var PROMO_FLASH_FIN = null;
 
+function _parseDateStr(s){ if(!s) return null; var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2],23,59,59); }
+function isCompletaDisabled(){
+  if(!COMPLETA_DISABLED) return false;
+  if(COMPLETA_EXP && new Date() > _parseDateStr(COMPLETA_EXP)){ COMPLETA_DISABLED=false; return false; }
+  return true;
+}
+function isRmktMasivaActive(){
+  if(!RMKT_MASIVA) return false;
+  if(RMKT_MASIVA_EXP && new Date() > _parseDateStr(RMKT_MASIVA_EXP)){ RMKT_MASIVA=false; return false; }
+  return true;
+}
+function applyCompletaDisabled(){
+  var dis=isCompletaDisabled();
+  document.querySelectorAll('option[value="completa"]').forEach(function(opt){
+    opt.disabled=dis;
+    var sel=opt.parentElement;
+    if(dis && sel && sel.value==='completa') sel.value='intensiva';
+    if(!dis && sel) sel.disabled=false;
+  });
+}
+
 function isPromoFlash(progName){
   if(!progName) return false;
+  // RMKT masiva desde admin (todos los LIC salvo Claustro y alianzas)
+  if(isRmktMasivaActive()){
+    if(CLAUSTRO_PROGS && CLAUSTRO_PROGS.indexOf(progName)>=0) return false;
+    var _licCat=CATALOG['LICENCIATURA']||[];
+    for(var _ci=0;_ci<_licCat.length;_ci++){
+      if(_licCat[_ci].p===progName){
+        var _v=_licCat[_ci].v;
+        if(_v==='uve'||_v==='unica'||_v==='unag'||_licCat[_ci].ali===1) return false;
+        break;
+      }
+    }
+    return true;
+  }
   var activa = !PROMO_FLASH_FIN || new Date() <= PROMO_FLASH_FIN;
   if(!activa) return false;
   return PROMO_FLASH_PROGS.some(function(p){ return p.toLowerCase()===progName.toLowerCase(); });
@@ -5122,6 +5203,16 @@ function showAdminConfig(){
   document.getElementById('cfg-tit0-exp-row').style.display=TITULO_COSTO_0?'flex':'none';
   tit0cb.onchange=function(){ document.getElementById('cfg-tit0-exp-row').style.display=this.checked?'flex':'none'; };
   document.getElementById('cfg-platzi').checked=PLATZI_PREVIEW;
+  var compCb=document.getElementById('cfg-completa');
+  compCb.checked=isCompletaDisabled();
+  document.getElementById('cfg-completa-exp').value=COMPLETA_EXP||'';
+  document.getElementById('cfg-completa-exp-row').style.display=compCb.checked?'flex':'none';
+  compCb.onchange=function(){ document.getElementById('cfg-completa-exp-row').style.display=this.checked?'flex':'none'; };
+  var rmktCb=document.getElementById('cfg-rmkt-masiva');
+  rmktCb.checked=isRmktMasivaActive();
+  document.getElementById('cfg-rmkt-masiva-exp').value=RMKT_MASIVA_EXP||'';
+  document.getElementById('cfg-rmkt-masiva-exp-row').style.display=rmktCb.checked?'flex':'none';
+  rmktCb.onchange=function(){ document.getElementById('cfg-rmkt-masiva-exp-row').style.display=this.checked?'flex':'none'; };
 }
 function saveAdminConfig(){
   DOMICILIACION=parseInt(document.getElementById('cfg-dom').value);
@@ -5129,10 +5220,15 @@ function saveAdminConfig(){
   TITULO_COSTO_0=document.getElementById('cfg-tit0').checked;
   TIT0_EXPIRY=document.getElementById('cfg-tit0-exp').value||null;
   PLATZI_PREVIEW=document.getElementById('cfg-platzi').checked;
+  COMPLETA_DISABLED=document.getElementById('cfg-completa').checked;
+  COMPLETA_EXP=document.getElementById('cfg-completa-exp').value||null;
+  RMKT_MASIVA=document.getElementById('cfg-rmkt-masiva').checked;
+  RMKT_MASIVA_EXP=document.getElementById('cfg-rmkt-masiva-exp').value||null;
   var tokenInput=document.getElementById('cfg-gh-token').value.trim();
   if(tokenInput && tokenInput!=='●●●●●●●●●●●●') localStorage.setItem('utel_gh_token',tokenInput);
   saveConfig();
   updateTituloCosto0();
+  applyCompletaDisabled();
   rL();rM();rD();rHIB();
   updateDomIndicator();
 }
@@ -5232,6 +5328,7 @@ function init(){
   })();
   loadConfig();
   updateTituloCosto0();
+  applyCompletaDisabled();
   updateDomIndicator();
   fillSelect('lprog','LICENCIATURA','lnivel-badge');
   fillSelect('mprog','MAESTR\u00cdA','mnivel-badge');
