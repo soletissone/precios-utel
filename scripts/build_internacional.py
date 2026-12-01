@@ -488,6 +488,8 @@ def build():
             'path': out_path,
         })
 
+    generar_menu(reporte)
+
     print('=== CATALOGO ===')
     print('Incluidos:', len(catalogo), conteo_por_nivel)
     print('Excluidos:', excluidos_total, excluidos_detalle)
@@ -495,6 +497,29 @@ def build():
     print('=== PAGINAS GENERADAS ===')
     for r in reporte:
         print(r)
+
+
+MENU_TEMPLATE_PATH = os.path.join(BASE_DIR, 'templates', 'internacional_menu.html')
+
+
+def generar_menu(reporte):
+    """Genera internacional/index.html: menu con una tarjeta por pais.
+    No muestra claves; cada calculadora pide la suya."""
+    with open(MENU_TEMPLATE_PATH, encoding='utf-8') as f:
+        menu = f.read()
+    por_slug = {r['slug']: r for r in reporte}
+    tarjetas = []
+    for p in sorted(PAISES, key=lambda x: x['nombre']):
+        r = por_slug.get(p['slug'], {})
+        tarjetas.append(
+            '    <a class="card" href="%s/"><span class="code">%s</span>'
+            '<span><span class="name">%s</span><span class="meta" style="display:block">%d programas con fechas de inicio</span></span>'
+            '<span class="arrow">&rsaquo;</span></a>'
+            % (p['slug'], p['campus'], p['nombre'], r.get('programas_con_fechas', 0)))
+    menu = menu.replace('__PAISES_HTML__', '\n'.join(tarjetas))
+    menu = menu.replace('__FECHA_BUILD__', datetime.date.today().strftime('%d/%m/%Y'))
+    with open(os.path.join(OUT_DIR, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(menu)
 
 
 if __name__ == '__main__':
