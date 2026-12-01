@@ -214,6 +214,9 @@ def leer_catalogo():
             'nombre': nombre,
             'nivel': nivel,
             'tier': tier_final,
+            # pricing Alto/Medio/Bajo del programa; la calculadora lo usa cuando
+            # el pais no tiene la categoria de 'tier' (ej. Doc. Educacion)
+            'tierBase': norm_tier(tipo_promo_raw),
             # clave de México (ej. UTLLICFFED); sin las 3 letras de campus identifica
             # al programa en el Excel de fechas de cualquier país
             'clave': row[12].strip() if len(row) > 12 else '',
@@ -309,6 +312,9 @@ def leer_grilla_precios():
             'equsa': equsa,
             'pagos': pagos,
             'nombrePaquete': nombre_paquete,
+            'nombreEscalonado': row[12].strip() if len(row) > 12 else '',
+            # col T "Nombre escalonado con titulo": variante del escalonado cuando se suma Titulacion
+            'escalonadoConTitulo': row[19].strip() if len(row) > 19 else '',
             'precioLista': precio_lista,
         })
 
@@ -389,7 +395,9 @@ def leer_accesorios():
                 'grupo': grupo,
                 'nombre': nombre,
                 'precios': precios,
-                'incluido': acc_id == 'voxy',  # Voxy viene incluido de base (ver Reglas.csv)
+                # Incluidos en todos los paquetes internacionales: no se cobran aparte.
+                # Voxy (ver Reglas.csv), Platzi y Asistencia Plus.
+                'incluido': acc_id in ('voxy', 'platzi', 'asistencia_plus'),
                 })
         resultado[csv_pais] = lista
 
@@ -487,6 +495,10 @@ def build():
         template = f.read()
     with open(SHELL_TEMPLATE_PATH, encoding='utf-8') as f:
         shell = f.read()
+    ex_css, ex_html, ex_js = extras_mexico()
+    template = (template.replace('__EXTRAS_CSS__', ex_css)
+                .replace('__EXTRAS_JS__', ex_js)
+                .replace('__DATOS_MX_JS__', datos_mexico_js()))
     logo = logo_utel_svg(template, 40)
     template = template.replace('__UTEL_LOGO__', logo)
     shell = shell.replace('__UTEL_LOGO__', logo)
@@ -509,6 +521,10 @@ def build():
         html = template
         html = html.replace('__PAIS_NOMBRE__', pais_cfg['nombre'])
         html = html.replace('__PAIS_BANDERA__', bandera_svg(slug))
+        links = LINKS_PAIS[slug]
+        html = html.replace('__EXTRAS_HTML__', ex_html.replace('__LINK_COPILOTO__', links.get('copiloto', '')))
+        html = html.replace('__LINKS_JSON__', json.dumps(links, ensure_ascii=False))
+        html = html.replace('__COMPLEMENTO_JSON__', json.dumps(COMPLEMENTO_PAIS[slug], ensure_ascii=False))
         # La clave ya se pide en la pantalla de acceso que descifra la pagina;
         # adentro no hay un segundo login (PWD=null lo desactiva).
         html = html.replace("var PWD='__PAIS_CLAVE__'", 'var PWD=null')
@@ -552,6 +568,57 @@ def build():
 
 
 MENU_TEMPLATE_PATH = os.path.join(BASE_DIR, 'templates', 'internacional_menu.html')
+EXTRAS_PATH = os.path.join(BASE_DIR, 'templates', 'internacional_extras.html')
+MEXICO_PATH = os.path.join(BASE_DIR, 'index_original.html')
+
+# Links de los botones flotantes por pais. Vacio = el boton no se muestra.
+COPILOTO = 'https://www.chatbase.co/chatbot-iframe/0PP3_Utrwkr_FZBE8_v_w'  # el mismo de Mexico
+REFERIDOS = 'https://referidos.utel.edu.mx/auth-colaborador'  # el mismo para todos los paises
+LINKS_PAIS = {p['slug']: {'referidos': REFERIDOS, 'ras': '', 'docente': '', 'copiloto': COPILOTO} for p in PAISES}
+
+# RAS · Sales Manager. El Salvador y Guatemala no tienen RAS propio: usan ROLA (resto de LATAM).
+_RAS = 'https://salesmanager.s4learning.com/RAS/%s/vista/iniciar-sesion.html'
+for _slug, _ras in {'peru': 'peru', 'colombia': 'colombia', 'ecuador': 'ecuador', 'usa': 'usa',
+                    'r-dominicana': 'dominicana', 'el-salvador': 'rola', 'guatemala': 'rola'}.items():
+    LINKS_PAIS[_slug]['ras'] = _RAS % _ras
+
+# Complemento de colegiatura por pais y nivel, en moneda local. Vacio = no se muestra.
+# Ej.: COMPLEMENTO_PAIS['peru'] = {'Licenciatura': {'monto': 100, 'cada_n_meses': 4}, ...}
+COMPLEMENTO_PAIS = {p['slug']: {} for p in PAISES}
+
+
+def _bloque(texto, inicio, fin):
+    """Devuelve texto desde 'inicio' (incluido) hasta 'fin' (excluido)."""
+    a = texto.index(inicio)
+    b = texto.index(fin, a + len(inicio))
+    return texto[a:b]
+
+
+def datos_mexico_js():
+    """Toma de la calculadora de Mexico los datos de recursos (fichas tecnicas, rutas
+    Platzi, galeria) y las funciones que los muestran, para que internacional use
+    siempre la misma version. Las rutas se ajustan porque las paginas internacionales
+    estan dos carpetas mas abajo (internacional/<pais>/)."""
+    mx = open(MEXICO_PATH, encoding='utf-8').read()
+    partes = [
+        re.search(r'var PROG_CODE_BY_PROG = \{.*?\};', mx, re.S).group(0),
+        _bloque(mx, 'var PROG_PDF_MAP={', '\n};') + '\n};',
+        'var _galData=' + re.search(r'var _galData=(\[.*?\]);', mx).group(1) + ';',
+        _bloque(mx, 'function _normRec(s){', 'var _driveFichaMap='),
+        _bloque(mx, 'var PLATZI_FILES=[', 'function getDuracion('),
+    ]
+    js = '\n'.join(partes)
+    return js.replace("'pdfs/'", "'../../pdfs/'").replace('assets/platzi/', '../../assets/platzi/')
+
+
+def extras_mexico():
+    """CSS, HTML y JS de templates/internacional_extras.html (visor, botones flotantes,
+    speeches y copiloto)."""
+    s = open(EXTRAS_PATH, encoding='utf-8').read()
+    css = s.split('<!--CSS-->')[1].split('<!--HTML-->')[0]
+    html = s.split('<!--HTML-->')[1].split('<!--JS-->')[0]
+    js = s.split('<!--JS-->')[1]
+    return css, html, js
 
 # Banderas en SVG (3:2). Simplificadas: sin escudos, solo el diseño de franjas
 # y un emblema central donde hace falta para distinguirlas.

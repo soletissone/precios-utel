@@ -1,0 +1,274 @@
+<!-- Piezas copiadas de la calculadora de Mexico (index_original.html) y adaptadas.
+     El script de armado las inserta en cada calculadora internacional. -->
+<!--CSS-->
+.ficha-btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;border:none;background:linear-gradient(135deg,#06ba06,#1c2d1a);color:#fff;cursor:pointer;margin-left:8px;text-decoration:none;vertical-align:middle;transition:opacity .15s,transform .1s;line-height:1.4;box-shadow:0 2px 6px rgba(37,99,235,.35);letter-spacing:.01em}
+.ficha-btn:hover{opacity:.88;transform:translateY(-1px);box-shadow:0 4px 10px rgba(37,99,235,.45)}
+.plat-btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;border:none;background:#00d369;color:#000;cursor:pointer;margin-left:6px;vertical-align:middle;transition:opacity .15s,transform .1s;line-height:1.4}
+.plat-btn:hover{opacity:.85;transform:translateY(-1px)}
+.plat-menu{position:fixed;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9999;min-width:250px;padding:6px 0}
+.plat-menu button{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:#1c2d1a;font-weight:600;background:none;border:none;width:100%;cursor:pointer;text-align:left}
+.plat-menu button:hover{background:#f0fdf4}
+.plat-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}
+.plat-card{background:#0f1f0e;border-radius:20px;overflow:hidden;width:100%;max-width:460px;max-height:90vh;display:flex;flex-direction:column}
+.plat-card-hero{padding:20px 22px 16px;flex-shrink:0}
+.plat-card-hero-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.plat-card-badge{display:flex;align-items:center;gap:7px;background:rgba(0,211,105,.15);border:1px solid rgba(0,211,105,.3);border-radius:999px;padding:5px 12px 5px 8px}
+.plat-card-badge span{font-size:12px;font-weight:700;color:#00d369;letter-spacing:.01em}
+.plat-card-nivel{font-size:11px;color:rgba(255,255,255,.5);border:0.5px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;background:none;line-height:1}
+.plat-card-title{font-size:20px;font-weight:700;color:#fff;margin:0 0 5px;line-height:1.2}
+.plat-card-area{font-size:12px;color:rgba(255,255,255,.4);margin:0 0 2px}
+.plat-card-body{padding:16px 22px 22px;overflow-y:auto;flex:1}
+.plat-obj-label{font-size:10px;font-weight:700;color:#00d369;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.plat-obj p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;margin:0 0 20px}
+.plat-section{font-size:10px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.plat-section::after{content:'';flex:1;height:0.5px;background:rgba(255,255,255,.1)}
+.plat-curso-link{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:8px;text-decoration:none;transition:background .12s}
+.plat-curso-link:hover{background:rgba(0,211,105,.08)}
+.plat-curso-num{font-size:11px;font-weight:700;color:#00d369;min-width:24px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.plat-curso-dot{width:6px;height:6px;border-radius:50%;background:#00d369;flex-shrink:0}
+.plat-curso-name{font-size:13px;font-weight:600;color:#fff;flex:1;line-height:1.35}
+.plat-curso-link:hover .plat-curso-name{color:#00d369}
+.plat-curso-nolink{display:flex;align-items:center;gap:12px;padding:9px 8px}
+.plat-curso-nolink .plat-curso-name{color:rgba(255,255,255,.45);font-weight:400}
+/* FLOATING LEFT NAV */
+.float-left{position:fixed;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:40}
+.float-btn-wrap{position:relative;display:flex;align-items:center}
+.float-btn{width:58px;height:58px;border-radius:50%;background:#fff;border:none;box-shadow:0 4px 20px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:box-shadow .2s,transform .15s;padding:0}
+.float-btn:hover{box-shadow:0 8px 28px rgba(0,0,0,.22);transform:scale(1.07)}
+.float-btn-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fbi-blue{background:rgba(59,130,246,.13)}
+.fbi-blue svg{stroke:#3b82f6}
+.fbi-green{background:rgba(34,197,94,.13)}
+.fbi-green svg{stroke:#22c55e}
+.fbi-purple{background:rgba(159,231,112,.13)}
+.fbi-purple svg{stroke:#9fe770}
+.fbi-amber{background:rgba(245,158,11,.13)}
+.fbi-amber svg{stroke:#f59e0b}
+.scripts-panel{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#fff;box-shadow:-4px 0 32px rgba(0,0,0,.18);z-index:1800;display:flex;flex-direction:column;transition:right .28s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.scripts-panel.open{right:0}
+.scripts-ph{background:#1a1a2e;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.scripts-ph span{color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
+.scripts-ph button{background:none;border:none;color:#fff;cursor:pointer;font-size:20px;line-height:1;opacity:.7;padding:4px}
+.scripts-ph button:hover{opacity:1}
+.scripts-body{overflow-y:auto;flex:1;padding:16px}
+.script-card{border:1.5px solid #e5e7eb;border-radius:12px;margin-bottom:14px;overflow:hidden}
+.script-card-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e5e7eb}
+.script-card-title{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.script-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.sb-green{background:#dcfce7;color:#166534}
+.sb-platzi{background:#d1fae5;color:#065f46}
+.copy-btn{font-size:12px;font-weight:700;padding:6px 14px;border-radius:8px;border:1.5px solid #e5e7eb;background:#fff;cursor:pointer;color:#374151;display:flex;align-items:center;gap:5px;transition:background .15s}
+.copy-btn:hover{background:#f3f4f6}
+.copy-btn.copied{background:#dcfce7;border-color:#86efac;color:#166534}
+.script-text{padding:14px;font-size:13px;line-height:1.7;color:#374151;white-space:pre-wrap}
+.float-tooltip{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#1a1a2e;color:#fff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.float-tooltip::before{content:'';position:absolute;right:100%;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:#1a1a2e}
+.float-btn-wrap:hover .float-tooltip{opacity:1}
+/* EXTERNAL PORTAL MODAL */
+.ext-overlay{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:2000;display:none;align-items:center;justify-content:center}
+.ext-overlay.open{display:flex}
+.ext-modal{background:#fff;border-radius:16px;width:88vw;max-width:1100px;height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.32)}
+.ext-header{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid var(--bd);gap:10px;flex-shrink:0;background:#fff}
+.ext-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ext-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;flex:1;color:var(--tx)}
+.ext-ctrls{display:flex;gap:6px}
+.ext-cbtn{width:32px;height:32px;border-radius:8px;border:1px solid var(--bd);background:var(--s2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;padding:0;flex-shrink:0}
+.ext-cbtn:hover{background:#e5e7eb}
+.ext-cbtn.ext-close{background:#fee2e2;border-color:#fca5a5}
+.ext-cbtn.ext-close:hover{background:#fecaca}
+.ext-cbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#6b7280}
+.ext-cbtn.ext-close svg{color:#dc2626}
+.ext-frame{flex:1;border:none;width:100%;background:#f4f5f7}
+
+/* PRINT STYLES */
+<!--HTML-->
+  <!-- FLOATING LEFT NAV -->
+  <div class="float-left" id="float-nav">
+    <!-- Docente -->
+    <div class="float-btn-wrap" data-link="docente">
+      <button class="float-btn" onclick="openExt(LINKS.docente,'PLATICA CON UN DOCENTE','#3b82f6')" title="Platica con un Docente">
+        <div class="float-btn-icon fbi-blue">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+      </button>
+      <div class="float-tooltip">Docente</div>
+    </div>
+    <!-- Referidos -->
+    <div class="float-btn-wrap" data-link="referidos">
+      <button class="float-btn" onclick="openExt(LINKS.referidos,'PROGRAMA DE REFERIDOS','#22c55e')" title="Programa de Referidos">
+        <div class="float-btn-icon fbi-green">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+      </button>
+      <div class="float-tooltip">Referidos</div>
+    </div>
+    <!-- RAS -->
+    <div class="float-btn-wrap" data-link="ras">
+      <button class="float-btn" onclick="openExt(LINKS.ras,'RAS · SALES MANAGER','#9fe770')" title="RAS Sales Manager">
+        <div class="float-btn-icon fbi-purple">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+      </button>
+      <div class="float-tooltip">RAS</div>
+    </div>
+    <!-- Scripts -->
+    <div class="float-btn-wrap">
+      <button class="float-btn" onclick="toggleScripts()" title="Speeches de ventas">
+        <div class="float-btn-icon fbi-amber">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+      </button>
+      <div class="float-tooltip">Speeches</div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS PANEL -->
+  <div class="scripts-panel" id="scripts-panel">
+    <div class="scripts-ph">
+      <span>📋 Scripts de ventas</span>
+      <button onclick="toggleScripts()">✕</button>
+    </div>
+    <div class="scripts-body">
+      <div class="script-card">
+        <div class="script-card-head">
+          <div class="script-card-title"><span class="script-badge sb-green">REFERIDOS</span></div>
+          <button class="copy-btn" id="copy-ref" onclick="copyScript('ref')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="script-text" id="txt-ref">Además, [Nombre], quiero contarte sobre un beneficio adicional que tienes por ser alumno de la Universidad.
+
+En UTEL contamos con un programa de recompensas por referir personas. Esto significa que, una vez inscrito, si recomiendas a un amigo, familiar o conocido y esa persona también se inscribe, puedes recibir un beneficio aplicado directamente a tu colegiatura por cada referido.
+
+👉 Yo personalmente puedo ayudarte a obtener este beneficio.
+
+De las personas que conoces, ¿tienes a alguien en mente que también tenga interés en seguir estudiando o crecer profesionalmente?</div>
+      </div>
+      <div class="script-card" id="card-plat-main">
+        <div class="script-card-head">
+          <div class="script-card-title"><span class="script-badge sb-platzi">PLATZI</span></div>
+          <button class="copy-btn" id="copy-plat" onclick="copyScript('plat')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar
+          </button>
+        </div>
+        <div class="script-text" id="txt-plat">[Nombre], al inscribirte en UTEL recibes una membresía de Platzi incluida desde el primer día de clases.
+
+¿La conoces? Es la plataforma líder en Latinoamérica — 6 millones de estudiantes — donde puedes aprender inteligencia artificial, inglés, liderazgo y tecnología mientras cursas tu carrera.
+
+Tu carrera en UTEL te da el respaldo académico y el título — Platzi te da las habilidades prácticas que el mercado busca hoy. El 70% de los que los combinan logran subir de puesto o duplicar su sueldo en menos de un año.
+
+La idea es que no termines la carrera esperando que algo pase — sino que llegues al mercado laboral con ventaja desde el día uno.
+
+Si pudieras sumarle una habilidad a tu perfil hoy mismo, ¿qué elegirías?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ext-overlay" id="ext-overlay">
+    <div class="ext-modal" id="ext-modal-inner">
+      <div class="ext-header">
+        <span class="ext-dot" id="ext-dot"></span>
+        <span class="ext-title" id="ext-title">PORTAL EXTERNO</span>
+        <div class="ext-ctrls">
+          <button class="ext-cbtn" title="Recargar" onclick="reloadExt()">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="ext-cbtn" title="Abrir en nueva pestaña" onclick="window.open(currentExtUrl,'_blank')">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </button>
+          <button class="ext-cbtn" title="Pantalla completa" onclick="document.getElementById('ext-modal-inner').requestFullscreen()">
+            <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button class="ext-cbtn ext-close" title="Cerrar" onclick="closeExt()">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <iframe id="ext-frame" class="ext-frame" src="" allow="fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+<div id="chat-widget" style="display:none;position:fixed;bottom:28px;right:28px;z-index:500">
+  <!-- Panel del chat -->
+  <div id="chat-panel" style="display:none;flex-direction:column;width:380px;height:560px;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.22);margin-bottom:12px">
+    <iframe src="__LINK_COPILOTO__" width="100%" height="100%" style="border:none;display:block" allow="microphone"></iframe>
+  </div>
+  <!-- Botón flotante -->
+  <button id="chat-fab" onclick="toggleChat()" style="background:linear-gradient(135deg,#06ba06,#06ba06);border:none;color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(6,186,6,.45);display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;height:48px;border-radius:999px;margin-left:auto;transition:transform .15s,box-shadow .15s;white-space:nowrap" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.02em">Copiloto</span>
+  </button>
+</div>
+
+<!--JS-->
+var currentExtUrl='';
+function _recThumbErr(el,icon,accent,label){
+  var p=el.parentNode;
+  p.style.display='flex';p.style.alignItems='center';p.style.justifyContent='center';p.style.flexDirection='column';p.style.gap='3px';
+  p.innerHTML='<span style="font-size:26px;line-height:1">'+icon+'</span><span style="font-size:9px;font-weight:800;color:'+accent+';letter-spacing:.08em">'+label+'</span>';
+}
+function openExt(url,title,dotColor){
+  currentExtUrl=url;
+  g('ext-title').textContent=title;
+  g('ext-dot').style.background=dotColor||'#22c55e';
+  g('ext-frame').src=url;
+  g('ext-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+// Abre archivos de Drive: en iframe si es embebible, en pestaña nueva si es doc nativo
+function openDriveFile(id, name, title){
+  var hasExt=/\.[a-z0-9]{2,5}$/i.test(name||'');
+  if(hasExt){
+    var isPdf=/\.pdf$/i.test(name);
+    var url=isPdf?'https://drive.google.com/file/d/'+id+'/preview':'https://drive.google.com/open?id='+id;
+    openExt(url, title||name||'Recurso', '#64748b');
+  } else {
+    // Documento nativo de Google (Slides, Docs, Sheets) — no se puede embeber, abrir en nueva pestaña
+    window.open('https://drive.google.com/file/d/'+id+'/view','_blank');
+  }
+}
+var _pendingDownloadSec=null;
+function toggleScripts(){
+  var p=document.getElementById('scripts-panel');
+  p.classList.toggle('open');
+}
+function copyScript(id){
+  var txt=document.getElementById('txt-'+id).textContent;
+  navigator.clipboard.writeText(txt).then(function(){
+    var btn=document.getElementById('copy-'+id);
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ¡Copiado!';
+    setTimeout(function(){
+      btn.classList.remove('copied');
+      btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar';
+    },2000);
+  });
+}
+function closeExt(){
+  g('ext-overlay').classList.remove('open');
+  g('ext-frame').src='';
+  currentExtUrl='';
+  document.body.style.overflow='';
+}
+function reloadExt(){
+  g('ext-frame').src=currentExtUrl;
+}
+g('ext-overlay').addEventListener('click',function(e){
+  if(e.target===g('ext-overlay')) closeExt();
+});
+
+/* ═══════════════ CHATBOT WIDGET ═══════════════ */
+var _chatOpen=false;
+function toggleChat(){
+  _chatOpen=!_chatOpen;
+  var panel=document.getElementById('chat-panel');
+  var btn=document.getElementById('chat-fab');
+  if(_chatOpen){
+    panel.style.display='flex';
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  } else {
+    panel.style.display='none';
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  }
+}

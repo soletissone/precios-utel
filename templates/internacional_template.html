@@ -30,6 +30,11 @@ body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-
 .ht{font-size:14px;font-weight:500}
 .out{font-size:12px;color:var(--mu);background:none;border:1px solid var(--bd);border-radius:6px;padding:5px 12px;cursor:pointer}
 .main{padding:24px;max-width:980px;margin:0 auto}
+/* Pestañas por nivel, mismas que la calculadora de México */
+.tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:4px;overflow-x:auto}
+.tab{flex:1;text-align:center;padding:8px 6px;font-size:12px;font-weight:500;color:var(--mu);cursor:pointer;border-radius:7px;transition:all .15s;white-space:nowrap;min-width:80px}
+.tab.active{background:var(--ac);color:#fff}
+.tab:hover:not(.active){background:var(--s2)}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
 .fg label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:5px}
 .fg select{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--tx);outline:none;cursor:pointer}
@@ -87,6 +92,9 @@ td{padding:9px 14px;vertical-align:middle}
 .ss-empty{padding:8px 12px;font-size:12px;color:var(--mu);font-style:italic}
 .notice{font-size:12px;color:var(--mu);background:var(--sf);border:1px dashed var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-style:italic}
 @media print{body{background:#fff!important}header,.dl-btn{display:none!important}}
+/* Recursos, botones flotantes, speeches y copiloto (copiados de México) */
+__EXTRAS_CSS__
+.compl-box{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#5f4200}
 </style>
 <div id="ls">
   <div class="lb">
@@ -101,6 +109,7 @@ td{padding:9px 14px;vertical-align:middle}
 </div>
 
 <div id="app">
+__EXTRAS_HTML__
   <header class="hdr">
     <div class="hdr-logo">__UTEL_LOGO__</div>
     <div class="hdr-sep"></div>
@@ -112,6 +121,11 @@ td{padding:9px 14px;vertical-align:middle}
     </div>
   </header>
   <div class="main">
+    <div class="tabs" id="tabsNivel">
+      <div class="tab active" data-nivel="Licenciatura" onclick="setNivel('Licenciatura')">Licenciaturas</div>
+      <div class="tab" data-nivel="Maestria" onclick="setNivel('Maestria')">Maestrías</div>
+      <div class="tab" data-nivel="Doctorado" onclick="setNivel('Doctorado')">Doctorado</div>
+    </div>
     <div class="filters">
       <div class="fg">
         <label>Carrera</label>
@@ -140,6 +154,8 @@ td{padding:9px 14px;vertical-align:middle}
 
     <div id="resultado" style="display:none">
       <div class="bi" id="biInfo"></div>
+      <div id="complBox"></div>
+      <div id="recursosBox"></div>
 
       <button class="dl-btn" onclick="descargarResumen()">⬇ Descargar / Imprimir resumen</button>
 
@@ -166,7 +182,20 @@ td{padding:9px 14px;vertical-align:middle}
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+/* ==================== DATOS Y PIEZAS DE MÉXICO ====================
+   Links por país (referidos, RAS, docente, copiloto) y complemento de colegiatura.
+   Un link vacío oculta su botón; sin complemento cargado no se muestra el aviso. */
+var LINKS = __LINKS_JSON__;
+var COMPLEMENTO = __COMPLEMENTO_JSON__; // {"Licenciatura": {"monto": 0, "cada_n_meses": 4}, ...}
+// Fichas técnicas, rutas Platzi y galería: se toman de la calculadora de México al armar.
+var SEL_EXP = {};            // México lo usa para la versión ejecutiva; acá no aplica
+var _activePkgFlags = {};
+function isPlatziVisible(){ return true; }
+__DATOS_MX_JS__
+__EXTRAS_JS__
 /* ==================== LOGIN ==================== */
 var PWD='__PAIS_CLAVE__', MAX=5, LK=600000;
 var BUILD='__BUILD_VERSION__';
@@ -194,7 +223,16 @@ function logout(){
   if(PWD===null){ location.reload(); return; }
   localStorage.removeItem('ok');g('app').style.display='none';g('ls').style.display='flex';g('pi').value='';
 }
+function prepararExtras(){
+  // Botones flotantes sin link para este país: no se muestran
+  document.querySelectorAll('.float-btn-wrap[data-link]').forEach(function(w){
+    if(!LINKS[w.getAttribute('data-link')]) w.style.display = 'none';
+  });
+  var chat = g('chat-widget');
+  if(chat) chat.style.display = LINKS.copiloto ? 'block' : 'none';
+}
 function boot(){
+  prepararExtras();
   if(PWD===null){ g('ls').style.display='none'; g('app').style.display='block'; init(); return; }
   var _storedBuild=localStorage.getItem('build');
   if(_storedBuild!==BUILD){localStorage.setItem('build', BUILD); localStorage.removeItem('ok');}
@@ -252,6 +290,7 @@ var state = {
   antig: null,
   equsa: false,
   inicio: null,
+  nivel: 'Licenciatura',
   seleccion: {}, // id accesorio -> true
   ucampAuto: false
 };
@@ -259,16 +298,46 @@ var state = {
 function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
 
 /* ==================== INIT ==================== */
+// Solo se ofrecen los programas con fecha de inicio próxima en el campus de este país.
+// (Si por algún motivo no hubiera fechas cargadas, se muestran todos.)
+var HAY_FECHAS = false;
+function programasDelNivel(nivel){
+  return CATALOGO.map(function(p, idx){ return {p:p, idx:idx}; }).filter(function(x){
+    return x.p.nivel === nivel && (!HAY_FECHAS || fechasFuturas(x.p).length);
+  });
+}
+function nivelDisponible(nivel){
+  return programasDelNivel(nivel).length > 0 && PRECIOS.some(function(r){ return r.nivel === nivel; });
+}
+
 function init(){
+  HAY_FECHAS = CATALOGO.some(function(p){ return fechasFuturas(p).length; });
+  // Pestañas: se ocultan los niveles que este país no ofrece
+  var primero = null;
+  document.querySelectorAll('#tabsNivel .tab').forEach(function(t){
+    var ok = nivelDisponible(t.getAttribute('data-nivel'));
+    t.style.display = ok ? '' : 'none';
+    if(ok && !primero) primero = t.getAttribute('data-nivel');
+  });
+  setNivel(primero || 'Licenciatura');
+}
+
+function setNivel(nivel){
+  state.nivel = nivel;
+  document.querySelectorAll('#tabsNivel .tab').forEach(function(t){
+    t.classList.toggle('active', t.getAttribute('data-nivel') === nivel);
+  });
   var sel = g('selCarrera');
   sel.innerHTML = '';
-  CATALOGO.forEach(function(p, idx){
+  programasDelNivel(nivel).forEach(function(x){
     var opt = document.createElement('option');
-    opt.value = idx;
-    opt.textContent = p.nombre;
+    opt.value = x.idx;
+    opt.textContent = x.p.nombre;
     sel.appendChild(opt);
   });
   makeSearchable('selCarrera', onCarreraChange);
+  var input = sel.parentNode.querySelector('.ss-input');
+  if(input) input.value = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '';
   onCarreraChange();
 }
 
@@ -282,9 +351,10 @@ function onCarreraChange(){
 
 /* ==================== FECHA DE INICIO ==================== */
 function parseFecha(d){ var p=d.split('/'); return new Date(+p[2], +p[1]-1, +p[0]); }
-function fechasFuturas(){
-  if(!state.carrera || !state.carrera.clave) return [];
-  var dates = INICIOS[state.carrera.clave.slice(3)] || [];
+function fechasFuturas(prog){
+  prog = prog || state.carrera;
+  if(!prog || !prog.clave) return [];
+  var dates = INICIOS[prog.clave.slice(3)] || [];
   var hoy = new Date(); hoy.setHours(0,0,0,0);
   return dates.filter(function(d){ return parseFecha(d) >= hoy; })
     .sort(function(a,b){ return parseFecha(a) - parseFecha(b); })
@@ -322,14 +392,14 @@ function rebuildJornadaOptions(){
   var nivel = state.carrera.nivel;
   var opciones;
   if(nivel === 'Licenciatura'){
-    opciones = ['Completa','Intensiva'];
+    opciones = ['Intensiva','Completa']; // Intensiva primero: es la jornada por defecto
   } else {
     opciones = ['']; // Maestria/Doctorado: sin jornada en la grilla internacional
   }
   // Solo ofrecer jornadas que realmente tengan al menos una fila para este país+nivel+tier
   var disponibles = opciones.filter(function(j){
     return PRECIOS.some(function(row){
-      return row.nivel === nivel && row.jornada === j && row.tier === state.carrera.tier;
+      return row.nivel === nivel && row.jornada === j && row.tier === tierEfectivo();
     });
   });
   if(disponibles.length === 0) disponibles = opciones; // si no hay nada, se mostrará "no disponible" luego igual
@@ -339,6 +409,9 @@ function rebuildJornadaOptions(){
     opt.textContent = j === '' ? 'Estándar' : j;
     sel.appendChild(opt);
   });
+  // Mantener la jornada que eligió el asesor si sigue disponible; si no, Intensiva.
+  if(disponibles.indexOf(state.jornada) !== -1) sel.value = state.jornada;
+  else if(disponibles.indexOf('Intensiva') !== -1) sel.value = 'Intensiva';
   sel.disabled = false;
   onJornadaChange();
 }
@@ -353,7 +426,7 @@ function rebuildAntigOptions(){
   sel.innerHTML = '';
   if(!state.carrera){ sel.disabled = true; return; }
   var nivel = state.carrera.nivel;
-  var tier = state.carrera.tier;
+  var tier = tierEfectivo();
   var jornada = state.jornada;
   var candidatos = PRECIOS.filter(function(row){
     return row.nivel === nivel && row.jornada === jornada && row.tier === tier;
@@ -387,7 +460,7 @@ function onAntigChange(){
 function rebuildEqusaOptions(){
   var fg = g('fgEqusa');
   if(!state.carrera){ fg.style.display = 'none'; render(); return; }
-  var nivel = state.carrera.nivel, tier = state.carrera.tier, jornada = state.jornada, antig = state.antig;
+  var nivel = state.carrera.nivel, tier = tierEfectivo(), jornada = state.jornada, antig = state.antig;
   var candidatos = PRECIOS.filter(function(row){
     return row.nivel === nivel && row.jornada === jornada && row.tier === tier && row.antiguedad === antig;
   });
@@ -411,10 +484,24 @@ function onEqusaChange(){
 }
 
 /* ==================== BÚSQUEDA DE FILA DE PRECIO ==================== */
+// Tarifa a usar en este país. No todos los países tienen todas las categorías
+// (ej. El Salvador solo tiene Medio; "Doc. Educacion" existe solo en Colombia).
+// Orden: categoría del programa -> su pricing Alto/Medio/Bajo -> Pricing Medio.
+function tierEfectivo(){
+  if(!state.carrera) return null;
+  var nivel = state.carrera.nivel;
+  var opciones = [state.carrera.tier, state.carrera.tierBase, 'Pricing Medio'];
+  for(var i = 0; i < opciones.length; i++){
+    var t = opciones[i];
+    if(t && PRECIOS.some(function(r){ return r.nivel === nivel && r.tier === t; })) return t;
+  }
+  return state.carrera.tier;
+}
+
 function findRow(){
   if(!state.carrera) return null;
   var nivel = state.carrera.nivel;
-  var tier = state.carrera.tier;
+  var tier = tierEfectivo();
   var jornada = state.jornada;
   var antig = state.antig;
   var equsa = state.equsa;
@@ -444,11 +531,42 @@ function render(){
     '<span><strong>Nivel:</strong> '+esc(state.carrera.nivel)+'</span>'+
     (state.inicio ? '<span><strong>Inicio:</strong> '+esc(state.inicio)+'</span>' : '')+
     '<span><strong>Precio de lista:</strong> '+(row.precioLista!=null?fmt(row.precioLista):'no disponible')+'</span>'+
-    '<span><strong>Paquete:</strong> '+esc(row.nombrePaquete||'no disponible')+'</span>';
+    '<span><strong>Paquete:</strong> '+esc(row.nombrePaquete||'no disponible')+'</span>'+
+    '<span><strong>Escalonado:</strong> '+esc(escalonadoActual(row)||'no disponible')+'</span>';
 
+  renderComplemento();
+  renderRecursosIntl();
   renderAccesorios();
   renderTable('tbodyPagos', row.pagos, row.nombrePaquete||'');
   renderTotales(row);
+}
+
+/* ==================== COMPLEMENTO DE COLEGIATURA ==================== */
+function renderComplemento(){
+  var c = state.carrera && COMPLEMENTO[state.carrera.nivel];
+  if(!c || !c.monto){ g('complBox').innerHTML = ''; return; }
+  g('complBox').innerHTML = '<div class="compl-box"><strong>📋 Complemento de Colegiatura:</strong> '
+    + '<strong style="font-size:13px;color:#e65100">'+fmt(c.monto)+'</strong> — se cobra cada '+(c.cada_n_meses||4)+' meses</div>';
+}
+
+/* ==================== RECURSOS DEL PROGRAMA ==================== */
+// Mismo armado que México (ficha técnica, ruta Platzi y galería). El programa se cruza
+// por su clave con el nombre que usa México.
+var PROG_BY_CODE = {};
+Object.keys(PROG_CODE_BY_PROG).forEach(function(n){ PROG_BY_CODE[PROG_CODE_BY_PROG[n]] = n; });
+function renderRecursosIntl(){
+  var p = state.carrera;
+  var nombreMx = p && PROG_BY_CODE[p.clave];
+  var nivel = p ? ({Licenciatura:'LIC', Maestria:'MAE', Doctorado:'DOC'})[p.nivel] : null;
+  if(!nombreMx || !nivel){ g('recursosBox').innerHTML = ''; return; }
+  renderRecursos('recursosBox', nombreMx, nivel);
+}
+
+// Escalonado a cargar: si se sumó Titulación y la fila trae la variante con título, va esa.
+function escalonadoActual(row){
+  if(!row) return '';
+  if(state.seleccion && state.seleccion['tit'] && row.escalonadoConTitulo) return row.escalonadoConTitulo;
+  return row.nombreEscalonado || '';
 }
 
 function esc(s){
