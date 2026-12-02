@@ -751,8 +751,13 @@ function renderAccesorios(){
   var nivel = state.carrera.nivel;
   var maxCert = nivel === 'Licenciatura' ? 2 : 1;
 
+  // Como en México: lo que ya viene en el paquete va primero, todo en una línea
+  // ("Incluido en el paquete"), y no se repite en su grupo.
   var porGrupo = {};
+  var incluidosPaquete = disponibles.filter(function(a){ return a.incluido || a.obligatorio; });
+  if(incluidosPaquete.length) porGrupo['Incluido en el paquete'] = incluidosPaquete;
   disponibles.forEach(function(a){
+    if(a.incluido || a.obligatorio) return;
     if(!porGrupo[a.grupo]) porGrupo[a.grupo] = [];
     porGrupo[a.grupo].push(a);
   });
@@ -822,8 +827,9 @@ function renderAccesorios(){
       else cls += ' clickable';
 
       chip.className = cls;
-      var priceLabel = a.enPrecio ? (isSelected ? 'incluido en el precio' : '−'+fmt(precio))
-                                  : (precio === 0 ? 'incluido' : fmt(precio));
+      var priceLabel = isIncludedFixed ? 'Incluido'
+                     : a.enPrecio ? (isSelected ? 'Incluido' : '−'+fmt(precio))
+                     : (precio === 0 ? 'Incluido' : fmt(precio));
       chip.innerHTML = '<span class="chip-check"></span><span class="chip-name">'+esc(a.nombre)+'</span><span class="chip-price">'+(replacedLabel?replacedLabel:priceLabel)+'</span>';
 
       if(!isIncludedFixed && !blocked){
