@@ -172,10 +172,10 @@ Argentina,Licenciatura,Intensiva,Centro,Princing Provincia o Programas Especiale
 Argentina,Licenciatura,Intensiva,Centro,Princing Provincia o Programas Especiales /Solo programas especiales/ Semestral,SUPER PROMO,165600,165600,165600,165600,165600,ARG3.SEMESTRAL.10%.SUPE.TIT.LI.INT.1.10.26,,,"371,8",,,,,
 Argentina,Licenciatura,Intensiva,Centro,Princing Provincia o Programas Especiales /Solo programas especiales/ Semestral,SUPER PROMO,175500,175500,175500,175500,175500,ARG3.SEMESTRAL.10%.SUPE.TIT.PLATZI.LI.INT.1.10.26,,,"371,8",,,,,
 Argentina,Licenciatura,Intensiva,Centro,Princing Provincia o Programas Especiales /Solo programas especiales/ Semestral,SUPER PROMO,192900,192900,192900,192900,192900,ARG3.SEMESTRAL.10%.SUPE.TIT.EQUSA.PLATZI.LI.INT.1.10.26,,,"371,8",,,,,
-USA,Licenciatura,Intensiva,Centro,Princing Medio,Hotlead,149,207,246,246,246,USA.P5.LI.INT.,P6.USA.INT2M,,500,,,,,
-USA,Licenciatura,Intensiva,Centro,Princing Medio,RMKT+30,113,181,231,231,231,USA.P6.LI.INT.,P7.USA.INT2M,,500,,,,,
-USA,Licenciatura,Intensiva,Centro,Princing Medio,RMKT+60,113,170,210,210,210,USA.P7.LI.INT.,P8.USA.INT2M,,500,,,,,
-USA,Licenciatura,Intensiva,Centro,Princing Medio,SUPER PROMO,134,197,241,241,241,USA.P8.LI.INT.,P9.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Princing Medio,Hotlead,164,222,261,261,261,USA.P5.LI.INT.,P6.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Princing Medio,RMKT+30,128,196,246,246,246,USA.P6.LI.INT.,P7.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Princing Medio,RMKT+60,128,185,225,225,225,USA.P7.LI.INT.,P8.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Princing Medio,SUPER PROMO,149,212,256,256,256,USA.P8.LI.INT.,P9.USA.INT2M,,500,,,,,
 El Salvador,Licenciatura,Completa,Centro,Princing Medio,Hotlead,80,96,112,112,112,SAL.HOTL.TIT.LI.COM.,,,162,,,,,
 El Salvador,Licenciatura,Completa,Centro,Princing Medio,Hotlead,95,111,127,127,127,SAL.HOTL.TIT.EQUSA.LI.COM.,,,162,,,,,
 El Salvador,Licenciatura,Completa,Centro,Princing Medio,RMKT+30,72,86,101,101,101,SAL.RMKT1.TIT.LI.COM.,,,162,,,,,
@@ -192,20 +192,20 @@ El Salvador,Licenciatura,Intensiva,Centro,Princing Medio,RMKT+60,70,91,106,106,1
 El Salvador,Licenciatura,Intensiva,Centro,Princing Medio,RMKT+60,85,106,121,121,121,SAL.RMKT2.TIT.EQUSA.LI.INT.,,,180,,,,,
 El Salvador,Licenciatura,Intensiva,Centro,Princing Medio,SUPER PROMO,87,105,123,123,123,SAL.SUPE.TIT.LI.INT.,,,180,,,,,
 El Salvador,Licenciatura,Intensiva,Centro,Princing Medio,SUPER PROMO,102,120,138,138,138,SAL.SUPE.TIT.EQUSA.LI.INT.,,,180,,,,,
-R.Dominicana,Licenciatura,Completa,Centro,Pricing Medio,Hotlead,3498,3998,6898,6898,6898,DOM.P1.LI.COM.,P13.DOM.COM2M,,15000,,,,,P14.DOM.COM2M
-R.Dominicana,Licenciatura,Completa,Centro,Pricing Medio,RMKT+30,3148,3589,6128,6128,6128,DOM.P2.LI.COM.,P15.DOM.COM2M,,15000,,,,,P16.DOM.COM2M
-R.Dominicana,Licenciatura,Completa,Centro,Pricing Medio,SUPER PROMO,3238,3694,6328,6328,6328,DOM.P3.LI.COM.,P17.DOM.COM2M,,15000,,,,,P18.DOM.COM2M
-R.Dominicana,Licenciatura,Completa,Centro,Pricing Alto,Hotlead,3848,4398,7588,7588,7588,DOM.P4.LI.COM.,P19.DOM.COM2M,,15000,,,,,P20.DOM.COM2M
-R.Dominicana,Licenciatura,Completa,Centro,Pricing Alto,RMKT+30,3463,3948,6741,6741,6741,DOM.P5.LI.COM.,P21.DOM.COM2M,,15000,,,,,P22.DOM.COM2M
-R.Dominicana,Licenciatura,Completa,Centro,Pricing Alto,SUPER PROMO,3562,4063,6961,6961,6961,DOM.P6.LI.COM.,P23.DOM.COM2M,,15000,,,,,P24.DOM.COM2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,Hotlead,3771,4317,7515,7515,7515,DOM.P1.LI.INT.,P19.DOM.INT2M,,21176,,,,,P20.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,RMKT+30,3390,3873,6668,6668,6668,DOM.P2.LI.INT.,P21.DOM.INT2M,,21176,,,,,P22.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,SUPER PROMO,3485,3984,6880,6880,6880,DOM.P3.LI.INT.,P23.DOM.INT2M,,21176,,,,,P24.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,UNICA,2950,3392,5855,5855,5855,DOM.P4.LI.INT.,P25.DOM.INT2M,,21176,,,,,P26.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,Hotlead,4148,4749,8267,8267,8267,DOM.P5.LI.INT.,P27.DOM.INT2M,,21176,,,,,P28.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,RMKT+30,3729,4260,7335,7335,7335,DOM.P6.LI.INT.,P29.DOM.INT2M,,21176,,,,,P30.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,SUPER PROMO,3834,4382,7568,7568,7568,DOM.P7.LI.INT.,P31.DOM.INT2M,,21176,,,,,P32.DOM.INT2M
-R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,UNICA,3245,3731,6441,6441,6441,DOM.P8.LI.INT.,P33.DOM.INT2M,,21176,,,,,P34.DOM.INT2M
+R.Dominicana,Licenciatura,Completa,Centro,Pricing Medio,Hotlead,3498,3998,7678,7678,7678,DOM.P1.LI.COM.,P14.DOM.COM2M,,15000,,,,,P14.DOM.COM2M
+R.Dominicana,Licenciatura,Completa,Centro,Pricing Medio,RMKT+30,3148,3589,6908,6908,6908,DOM.P2.LI.COM.,P16.DOM.COM2M,,15000,,,,,P16.DOM.COM2M
+R.Dominicana,Licenciatura,Completa,Centro,Pricing Medio,SUPER PROMO,3238,3694,7108,7108,7108,DOM.P3.LI.COM.,P18.DOM.COM2M,,15000,,,,,P18.DOM.COM2M
+R.Dominicana,Licenciatura,Completa,Centro,Pricing Alto,Hotlead,3848,4398,8368,8368,8368,DOM.P4.LI.COM.,P20.DOM.COM2M,,15000,,,,,P20.DOM.COM2M
+R.Dominicana,Licenciatura,Completa,Centro,Pricing Alto,RMKT+30,3463,3948,7521,7521,7521,DOM.P5.LI.COM.,P22.DOM.COM2M,,15000,,,,,P22.DOM.COM2M
+R.Dominicana,Licenciatura,Completa,Centro,Pricing Alto,SUPER PROMO,3562,4063,7741,7741,7741,DOM.P6.LI.COM.,P24.DOM.COM2M,,15000,,,,,P24.DOM.COM2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,Hotlead,3771,4317,8295,8295,8295,DOM.P1.LI.INT.,P20.DOM.INT2M,,21176,,,,,P20.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,RMKT+30,3390,3873,7448,7448,7448,DOM.P2.LI.INT.,P22.DOM.INT2M,,21176,,,,,P22.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,SUPER PROMO,3485,3984,7660,7660,7660,DOM.P3.LI.INT.,P24.DOM.INT2M,,21176,,,,,P24.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Medio,UNICA,2950,3392,6635,6635,6635,DOM.P4.LI.INT.,P26.DOM.INT2M,,21176,,,,,P26.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,Hotlead,4148,4749,9047,9047,9047,DOM.P5.LI.INT.,P28.DOM.INT2M,,21176,,,,,P28.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,RMKT+30,3729,4260,8115,8115,8115,DOM.P6.LI.INT.,P30.DOM.INT2M,,21176,,,,,P30.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,SUPER PROMO,3834,4382,8348,8348,8348,DOM.P7.LI.INT.,P32.DOM.INT2M,,21176,,,,,P32.DOM.INT2M
+R.Dominicana,Licenciatura,Intensiva,Centro,Pricing Alto,UNICA,3245,3731,7221,7221,7221,DOM.P8.LI.INT.,P34.DOM.INT2M,,21176,,,,,P34.DOM.INT2M
 Guatemala,Licenciatura,Completa,Centro,Princing Medio,Hotlead,611,736,860,860,860,GUA.HOTL.TIT.LI.COM.,,,1055,,,,,
 Guatemala,Licenciatura,Completa,Centro,Princing Medio,Hotlead,726,851,975,975,975,GUA.HOTL.TIT.EQUSA.LI.COM.,,,1055,,,,,
 Guatemala,Licenciatura,Completa,Centro,Princing Medio,RMKT+30,549,660,772,772,772,GUA.RMKT1.TIT.LI.COM.,,,1055,,,,,
@@ -270,26 +270,26 @@ Argentina,Doctorado,,Centro,Princing Buenos Aires / Semestral,SUPER PROMO,191600
 Argentina,Doctorado,,Centro,Princing Provincia / Semestral,Hotlead,199700,382900,382900,382900,382900,ARG3.5%.HOTL.TIT.PLATZI.DOC.4.10.26,,,668300,,,,,
 Argentina,Doctorado,,Centro,Princing Provincia / Semestral,RMKT,174500,332400,332400,332400,332400,ARG3.5%.RKMT.TIT.PLATZI.DOC.4.10.26,,,668300,,,,,
 Argentina,Doctorado,,Centro,Princing Provincia / Semestral,SUPER PROMO,183000,349300,349300,349300,349300,ARG3.5%.SUPE.TIT.PLATZI.DOC.4.10.26,,,668300,,,,,
-USA,Licenciatura,Intensiva,Centro,Pricing Alto,Hotlead,149,207,253,253,253,USA.P1.LI.INT.,P6.USA.INT2M,,500,,,,,
-USA,Licenciatura,Intensiva,Centro,Pricing Alto,RMKT+30,113,181,238,238,238,USA.P2.LI.INT.,P7.USA.INT2M,,500,,,,,
-USA,Licenciatura,Intensiva,Centro,Pricing Alto,RMKT+60,113,170,217,217,217,USA.P3.LI.INT.,P8.USA.INT2M,,500,,,,,
-USA,Licenciatura,Intensiva,Centro,Pricing Alto,SUPER PROMO,134,197,248,248,248,USA.P4.LI.INT.,P9.USA.INT2M,,500,,,,,
-USA,Maestria,,Centro,Princing Medio,Hotlead,187,260,316,316,316,USA.P1.MAE.INT.,P9.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Princing Medio,RMKT+30,142,227,298,298,298,USA.P2.MAE.INT.,P10.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Princing Medio,RMKT+60,133,208,270,270,270,USA.P3.MAE.INT.,P11.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Princing Medio,SUPER PROMO,169,245,304,304,304,USA.P4.MAE.INT.,P12.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Pricing Alto,Hotlead,193,268,325,325,325,USA.P5.MAE.INT.,P13.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Pricing Alto,RMKT+30,146,234,307,307,307,USA.P6.MAE.INT.,P14.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Pricing Alto,RMKT+60,137,214,278,278,278,USA.P7.MAE.INT.,P15.USA.MAE2M,,600,,,,,
-USA,Maestria,,Centro,Pricing Alto,SUPER PROMO,174,252,313,313,313,USA.P8.MAE.INT.,P16.USA.MAE2M,,600,,,,,
-USA,Doctorado,,Centro,Princing Medio,Hotlead,248,345,416,416,416,USA.P1.DOC.,P9.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Princing Medio,RMKT+30,188,301,392,392,392,USA.P2.DOC.,P10.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Princing Medio,RMKT+60,191,283,355,355,355,USA.P3.DOC.,P11.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Princing Medio,SUPER PROMO,222,365,401,401,401,USA.P4.DOC.,P12.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Pricing Alto,Hotlead,255,355,428,428,428,USA.P5.DOC.4.10.26,P13.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Pricing Alto,RMKT+30,194,310,404,404,404,USA.P6.DOC.4.10.26,P14.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Pricing Alto,RMKT+60,197,291,366,366,366,USA.P7.DOC.4.10.26,P15.USA.DOC2M,,841,,,,,
-USA,Doctorado,,Centro,Pricing Alto,SUPER PROMO,229,376,413,413,413,USA.P8.DOC.4.10.26,P16.USA.DOC2M,,841,,,,,
+USA,Licenciatura,Intensiva,Centro,Pricing Alto,Hotlead,164,222,268,268,268,USA.P1.LI.INT.,P6.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Pricing Alto,RMKT+30,128,196,253,253,253,USA.P2.LI.INT.,P7.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Pricing Alto,RMKT+60,128,185,232,232,232,USA.P3.LI.INT.,P8.USA.INT2M,,500,,,,,
+USA,Licenciatura,Intensiva,Centro,Pricing Alto,SUPER PROMO,149,212,263,263,263,USA.P4.LI.INT.,P9.USA.INT2M,,500,,,,,
+USA,Maestria,,Centro,Princing Medio,Hotlead,212,285,341,341,341,USA.P1.MAE.INT.,P9.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Princing Medio,RMKT+30,167,252,323,323,323,USA.P2.MAE.INT.,P10.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Princing Medio,RMKT+60,158,233,295,295,295,USA.P3.MAE.INT.,P11.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Princing Medio,SUPER PROMO,194,270,329,329,329,USA.P4.MAE.INT.,P12.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Pricing Alto,Hotlead,218,293,350,350,350,USA.P5.MAE.INT.,P13.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Pricing Alto,RMKT+30,171,259,332,332,332,USA.P6.MAE.INT.,P14.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Pricing Alto,RMKT+60,162,239,303,303,303,USA.P7.MAE.INT.,P15.USA.MAE2M,,600,,,,,
+USA,Maestria,,Centro,Pricing Alto,SUPER PROMO,199,277,338,338,338,USA.P8.MAE.INT.,P16.USA.MAE2M,,600,,,,,
+USA,Doctorado,,Centro,Princing Medio,Hotlead,273,370,441,441,441,USA.P1.DOC.,P9.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Princing Medio,RMKT+30,213,326,417,417,417,USA.P2.DOC.,P10.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Princing Medio,RMKT+60,216,308,380,380,380,USA.P3.DOC.,P11.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Princing Medio,SUPER PROMO,247,390,426,426,426,USA.P4.DOC.,P12.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Pricing Alto,Hotlead,280,380,453,453,453,USA.P5.DOC.4.10.26,P13.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Pricing Alto,RMKT+30,219,335,429,429,429,USA.P6.DOC.4.10.26,P14.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Pricing Alto,RMKT+60,222,316,391,391,391,USA.P7.DOC.4.10.26,P15.USA.DOC2M,,841,,,,,
+USA,Doctorado,,Centro,Pricing Alto,SUPER PROMO,254,401,438,438,438,USA.P8.DOC.4.10.26,P16.USA.DOC2M,,841,,,,,
 El Salvador,Maestria,,Centro,Princing Medio,Hotlead,119,144,169,169,169,SAL.HOTL.TIT.MA.,,,215,,,,,
 El Salvador,Maestria,,Centro,Princing Medio,Hotlead,144,169,194,194,194,SAL.HOTL.TIT.EQUSA.MA.,,,215,,,,,
 El Salvador,Maestria,,Centro,Princing Medio,RMKT+30,104,125,147,147,147,SAL.RMKT1.TIT.MA.,,,215,,,,,
@@ -306,18 +306,18 @@ El Salvador,Doctorado,,Centro,Princing Medio,RMKT+60,112,135,158,158,158,SAL.RMK
 El Salvador,Doctorado,,Centro,Princing Medio,RMKT+60,132,155,178,178,178,SAL.RMKT2.TIT.EQUSA.DOC.4.10.26,,,305,,,,,
 El Salvador,Doctorado,,Centro,Princing Medio,SUPER PROMO,122,147,172,172,172,SAL.SUPE.TIT.DOC.4.10.26,,,305,,,,,
 El Salvador,Doctorado,,Centro,Princing Medio,SUPER PROMO,142,167,192,192,192,SAL.SUPE.TIT.EQUSA.DOC.4.10.26,,,305,,,,,
-R.Dominicana,Maestria,,Centro,Pricing Medio,Hotlead,4190,6623,8878,8878,8878,DOM.P4.MAE.,P16.DOM.MAE2M,,19500,,,,,P17.DOM.MAE2M
-R.Dominicana,Maestria,,Centro,Pricing Medio,RMKT+30,2875,5318,7708,7708,7708,DOM.P5.MAE.,P19.DOM.MAE2M,,19500,,,,,P20.DOM.MAE2M
-R.Dominicana,Maestria,,Centro,Pricing Medio,SUPER PROMO,3702,5855,7903,7903,7903,DOM.P6.MAE.,P22.DOM.MAE2M,,19500,,,,,P23.DOM.MAE2M
-R.Dominicana,Maestria,,Centro,Pricing Alto,Hotlead,4399,6954,9322,9322,9322,DOM.P7.MAE.,P25.DOM.MAE2M,,19500,,,,,P26.DOM.MAE2M
-R.Dominicana,Maestria,,Centro,Pricing Alto,RMKT+30,3019,5584,8093,8093,8093,DOM.P8.MAE.,P28.DOM.MAE2M,,19500,,,,,P29.DOM.MAE2M
-R.Dominicana,Maestria,,Centro,Pricing Alto,SUPER PROMO,3887,6148,8298,8298,8298,DOM.P9.MAE.,P31.DOM.MAE2M,,19500,,,,,P32.DOM.MAE2M
-R.Dominicana,Doctorado,,Centro,Pricing Medio,Hotlead,6170,9584,12538,12538,12538,DOM.P4.DOC.4.10.26,P13.DOM.DOC2M,,27500,,,,,P14.DOM.DOC2M
-R.Dominicana,Doctorado,,Centro,Pricing Medio,RMKT+30,4836,8017,10888,10888,10888,DOM.P5.DOC.4.10.26,P15.DOM.DOC2M,,27500,,,,,P16.DOM.DOC2M
-R.Dominicana,Doctorado,,Centro,Pricing Medio,SUPER PROMO,5482,8501,11163,11163,11163,DOM.P6.DOC.4.10.26,P17.DOM.DOC2M,,27500,,,,,P18.DOM.DOC2M
-R.Dominicana,Doctorado,,Centro,Pricing Alto,Hotlead,6478,10063,13165,13165,13165,DOM.P7.DOC.4.10.26,P19.DOM.DOC2M,,27500,,,,,P20.DOM.DOC2M
-R.Dominicana,Doctorado,,Centro,Pricing Alto,RMKT+30,5078,8418,11432,11432,11432,DOM.P8.DOC.4.10.26,P21.DOM.DOC2M,,27500,,,,,P22.DOM.DOC2M
-R.Dominicana,Doctorado,,Centro,Pricing Alto,SUPER PROMO,5756,8926,11721,11721,11721,DOM.P9.DOC.4.10.26,P23.DOM.DOC2M,,27500,,,,,P24.DOM.DOC2M
+R.Dominicana,Maestria,,Centro,Pricing Medio,Hotlead,4190,7402,10363,10363,10363,DOM.P4.MAE.,P17.DOM.MAE2M,,19500,,,,,P17.DOM.MAE2M
+R.Dominicana,Maestria,,Centro,Pricing Medio,RMKT+30,2875,6098,9193,9193,9193,DOM.P5.MAE.,P20.DOM.MAE2M,,19500,,,,,P20.DOM.MAE2M
+R.Dominicana,Maestria,,Centro,Pricing Medio,SUPER PROMO,3702,6634,9388,9388,9388,DOM.P6.MAE.,P23.DOM.MAE2M,,19500,,,,,P23.DOM.MAE2M
+R.Dominicana,Maestria,,Centro,Pricing Alto,Hotlead,4399,7772,10807,10807,10807,DOM.P7.MAE.,P26.DOM.MAE2M,,19500,,,,,P26.DOM.MAE2M
+R.Dominicana,Maestria,,Centro,Pricing Alto,RMKT+30,3019,6402,9578,9578,9578,DOM.P8.MAE.,P29.DOM.MAE2M,,19500,,,,,P29.DOM.MAE2M
+R.Dominicana,Maestria,,Centro,Pricing Alto,SUPER PROMO,3887,6966,9783,9783,9783,DOM.P9.MAE.,P32.DOM.MAE2M,,19500,,,,,P32.DOM.MAE2M
+R.Dominicana,Doctorado,,Centro,Pricing Medio,Hotlead,6170,10166,13648,13648,13648,DOM.P4.DOC.4.10.26,P14.DOM.DOC2M,,27500,,,,,P14.DOM.DOC2M
+R.Dominicana,Doctorado,,Centro,Pricing Medio,RMKT+30,4836,8600,11998,11998,11998,DOM.P5.DOC.4.10.26,P16.DOM.DOC2M,,27500,,,,,P16.DOM.DOC2M
+R.Dominicana,Doctorado,,Centro,Pricing Medio,SUPER PROMO,5482,9084,12273,12273,12273,DOM.P6.DOC.4.10.26,P18.DOM.DOC2M,,27500,,,,,P18.DOM.DOC2M
+R.Dominicana,Doctorado,,Centro,Pricing Alto,Hotlead,6478,10675,14275,14275,14275,DOM.P7.DOC.4.10.26,P20.DOM.DOC2M,,27500,,,,,P20.DOM.DOC2M
+R.Dominicana,Doctorado,,Centro,Pricing Alto,RMKT+30,5078,9030,12542,12542,12542,DOM.P8.DOC.4.10.26,P22.DOM.DOC2M,,27500,,,,,P22.DOM.DOC2M
+R.Dominicana,Doctorado,,Centro,Pricing Alto,SUPER PROMO,5756,9538,12831,12831,12831,DOM.P9.DOC.4.10.26,P24.DOM.DOC2M,,27500,,,,,P24.DOM.DOC2M
 Guatemala,Maestria,,Centro,Princing Medio,Hotlead,917,1107,1297,1297,1297,GUA.HOTL.TIT.MA.,,,1390,,,,,
 Guatemala,Maestria,,Centro,Princing Medio,RMKT+30,798,963,1127,1127,1127,GUA.RMKT1.TIT.MA.,,,1390,,,,,
 Guatemala,Maestria,,Centro,Princing Medio,SUPER PROMO,871,1052,1232,1232,1232,GUA.SUPE.TIT.MA.,,,1390,,,,,

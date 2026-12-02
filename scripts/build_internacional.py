@@ -398,6 +398,12 @@ def leer_accesorios():
                 # Incluidos en todos los paquetes internacionales: no se cobran aparte.
                 # Voxy (ver Reglas.csv), Platzi y Asistencia Plus.
                 'incluido': acc_id in ('voxy', 'platzi', 'asistencia_plus'),
+                # Titulacion ya esta dentro del precio internacional: arranca seleccionada
+                # sin sumar, y si el asesor la quita se resta de todos los pagos.
+                'enPrecio': acc_id == 'tit',
+                # Por ahora la titulacion es obligatoria: no se puede quitar. Poner False
+                # para que el asesor pueda destildarla (y se reste de los pagos).
+                'obligatorio': acc_id == 'tit',
                 })
         resultado[csv_pais] = lista
 
@@ -585,6 +591,12 @@ for _slug, _ras in {'peru': 'peru', 'colombia': 'colombia', 'ecuador': 'ecuador'
 # Complemento de colegiatura por pais y nivel, en moneda local. Vacio = no se muestra.
 # Ej.: COMPLEMENTO_PAIS['peru'] = {'Licenciatura': {'monto': 100, 'cada_n_meses': 4}, ...}
 COMPLEMENTO_PAIS = {p['slug']: {} for p in PAISES}
+# Rep. Dominicana: "Costo reincorporacion cuatrimestral" de Calendario Promociones 2026 LATAM (Nov-26)
+COMPLEMENTO_PAIS['r-dominicana'] = {
+    'Licenciatura': {'monto': 2855, 'cada_n_meses': 4},
+    'Maestria': {'monto': 3141, 'cada_n_meses': 4},
+    'Doctorado': {'monto': 3141, 'cada_n_meses': 4},
+}
 
 
 def _bloque(texto, inicio, fin):

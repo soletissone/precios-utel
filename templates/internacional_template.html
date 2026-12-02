@@ -50,6 +50,14 @@ td{padding:9px 14px;vertical-align:middle}
 .tp{font-weight:600;font-size:15px;color:var(--ac2)}
 .tp-acc{font-weight:600;font-size:15px;color:var(--gr)}
 .tc{font-size:11px;color:var(--mu);font-family:monospace}
+/* Nivel detectado (pricing del programa), como en México */
+.nivel-det{margin-bottom:14px}
+.nivel-det .lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:6px}
+.nivel-det .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip-tier{display:inline-block;background:#fdf0e3;color:#8a4b14;border:1px solid #f1c9a0;border-radius:999px;padding:5px 14px;font-weight:600;font-size:13px}
+.chip-prog{display:inline-block;background:#ecfdf0;color:#1c2d1a;border:1px solid #bbf0c8;border-radius:999px;padding:5px 14px;font-weight:600;font-size:13px}
+.chip-cod{display:inline-block;border:1px solid var(--bd);border-radius:6px;padding:4px 10px;font-size:11px;letter-spacing:.08em;color:var(--mu);background:var(--sf)}
+.nivel-det .nota{font-size:11px;color:var(--mu);margin-top:6px}
 .bi{font-size:12px;color:var(--mu);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px}
 .bi strong{color:var(--tx)}
 .acc-section{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:14px}
@@ -152,6 +160,7 @@ __EXTRAS_HTML__
       </div>
     </div>
 
+    <div class="nivel-det" id="nivelDetectado"></div>
     <div id="resultado" style="display:none">
       <div class="bi" id="biInfo"></div>
       <div id="complBox"></div>
@@ -345,6 +354,8 @@ function onCarreraChange(){
   var idx = parseInt(g('selCarrera').value);
   state.carrera = CATALOGO[idx] || null;
   state.seleccion = {};
+  // Lo que ya viene en el precio (Titulación) arranca seleccionado
+  if(state.carrera) ACCESORIOS.forEach(function(a){ if(a.enPrecio && a.precios && a.precios[state.carrera.nivel] != null) state.seleccion[a.id] = true; });
   rebuildInicioOptions();
   rebuildJornadaOptions();
 }
@@ -513,7 +524,28 @@ function findRow(){
 }
 
 /* ==================== RENDER PRINCIPAL ==================== */
+/* ==================== NIVEL DETECTADO ==================== */
+// Igual que México: al elegir el programa se muestra su pricing (Alto / Medio / Bajo).
+// Si el país no tiene esa tarifa, se avisa con cuál se cotiza.
+function renderNivelDetectado(){
+  var p = state.carrera, box = g('nivelDetectado');
+  if(!p){ box.innerHTML = ''; return; }
+  var delPrograma = p.tierBase || p.tier;
+  var efectiva = tierEfectivo();
+  var nombre = PROG_BY_CODE[p.clave] || p.nombre;
+  var html = '<span class="lbl">Nivel detectado</span><div class="chips">'
+    + '<span class="chip-tier">'+esc(delPrograma||'Sin pricing')+'</span>'
+    + '<span class="chip-prog">'+esc(nombre)+'</span>'
+    + (p.clave ? '<span class="chip-cod">'+esc(p.clave)+'</span>' : '')
+    + '</div>';
+  if(efectiva && delPrograma && efectiva !== delPrograma && efectiva !== p.tier){
+    html += '<div class="nota">'+esc(PAIS_NOMBRE)+' no tiene tarifa '+esc(delPrograma)+': se cotiza con '+esc(efectiva)+'.</div>';
+  }
+  box.innerHTML = html;
+}
+
 function render(){
+  renderNivelDetectado();
   var row = findRow();
   var esUcamp = state.carrera && UCAMP_PROGRAMAS.indexOf(state.carrera.nombre.toLowerCase()) !== -1;
   state.ucampAuto = esUcamp;
@@ -562,11 +594,11 @@ function renderRecursosIntl(){
   renderRecursos('recursosBox', nombreMx, nivel);
 }
 
-// Escalonado a cargar: si se sumó Titulación y la fila trae la variante con título, va esa.
+// Escalonado a cargar: en internacional la titulación siempre va incluida, así que si la
+// fila trae la variante "con título" se usa esa.
 function escalonadoActual(row){
   if(!row) return '';
-  if(state.seleccion && state.seleccion['tit'] && row.escalonadoConTitulo) return row.escalonadoConTitulo;
-  return row.nombreEscalonado || '';
+  return row.escalonadoConTitulo || row.nombreEscalonado || '';
 }
 
 function esc(s){
@@ -595,7 +627,7 @@ function renderTable(tbodyId, prices, pkg){
   rows.forEach(function(row){
     var total = row.p + accTotal;
     var tr = document.createElement('tr');
-    tr.innerHTML = '<td class="tm">'+row.label+'</td><td class="tp">'+fmt(row.p)+'</td><td class="tp-acc">'+(accTotal>0?'+'+fmt(accTotal):'—')+'</td><td class="tp">'+fmt(total)+'</td><td class="tc">'+esc(pkg)+'</td>';
+    tr.innerHTML = '<td class="tm">'+row.label+'</td><td class="tp">'+fmt(row.p)+'</td><td class="tp-acc">'+(accTotal>0?'+'+fmt(accTotal):(accTotal<0?'−'+fmt(-accTotal):'—'))+'</td><td class="tp">'+fmt(total)+'</td><td class="tc">'+esc(pkg)+'</td>';
     tb.appendChild(tr);
   });
 }
@@ -754,7 +786,7 @@ function renderAccesorios(){
       var precio = a.precios[nivel];
       var chip = document.createElement('div');
       var isSelected = !!state.seleccion[a.id];
-      var isIncludedFixed = a.incluido; // ej. Voxy incluido de base
+      var isIncludedFixed = a.incluido || a.obligatorio; // ej. Voxy incluido de base; Titulación obligatoria
       var blocked = false;
       var replacedLabel = null;
 
@@ -790,7 +822,8 @@ function renderAccesorios(){
       else cls += ' clickable';
 
       chip.className = cls;
-      var priceLabel = precio === 0 ? 'incluido' : fmt(precio);
+      var priceLabel = a.enPrecio ? (isSelected ? 'incluido en el precio' : '−'+fmt(precio))
+                                  : (precio === 0 ? 'incluido' : fmt(precio));
       chip.innerHTML = '<span class="chip-check"></span><span class="chip-name">'+esc(a.nombre)+'</span><span class="chip-price">'+(replacedLabel?replacedLabel:priceLabel)+'</span>';
 
       if(!isIncludedFixed && !blocked){
@@ -858,10 +891,15 @@ function getAccTotal(){
   if(!state.carrera) return 0;
   var nivel = state.carrera.nivel;
   var total = 0;
-  Object.keys(state.seleccion).forEach(function(id){
-    var a = ACCESORIOS.filter(function(x){ return x.id === id; })[0];
-    if(a && a.precios && a.precios[nivel] != null){
-      total += a.precios[nivel];
+  ACCESORIOS.forEach(function(a){
+    var precio = a.precios ? a.precios[nivel] : null;
+    if(precio == null) return;
+    var sel = !!state.seleccion[a.id];
+    if(a.enPrecio){
+      // Ya está dentro del precio del paquete: seleccionado no suma; si se quita, se resta
+      if(!sel) total -= precio;
+    } else if(sel){
+      total += precio;
     }
   });
   return total;
@@ -884,7 +922,9 @@ function renderTotales(row){
   r1.innerHTML = '<span>Colegiatura (mensualidad recurrente)</span><span>'+fmt(base)+'</span>';
   var r2 = document.createElement('div');
   r2.className = 'total-row acc-line';
-  r2.innerHTML = '<span>Accesorios seleccionados</span><span>+'+fmt(accTotal)+'</span>';
+  r2.innerHTML = accTotal > 0
+    ? '<span>Accesorios seleccionados</span><span>+'+fmt(accTotal)+'</span>'
+    : '<span>Ajuste por accesorios quitados</span><span>−'+fmt(-accTotal)+'</span>';
   var r3 = document.createElement('div');
   r3.className = 'total-row final';
   r3.innerHTML = '<span>Total mensual</span><span>'+fmt(base+accTotal)+'</span>';
