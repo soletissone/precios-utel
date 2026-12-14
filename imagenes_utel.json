@@ -1,10 +1,5 @@
 [
   {
-    "id": "15Bebe4i1faTk1xUoY6tnbILKQA6dHaF0",
-    "name": "Agenda Semana Platzi.gif",
-    "path": "Accesorios y Complementos/Agenda Semana Platzi.gif"
-  },
-  {
     "id": "1GwUzmsWlZGDSaDDbykkqXQvQMVhWX64Q",
     "name": "Aula virtual - Imagen 3.png",
     "path": "Accesorios y Complementos/Aula virtual - Imagen 3.png"
@@ -13,6 +8,11 @@
     "id": "1ZWEQbCjRNueRVx8FcDDMUZ7OqdZz60Z4",
     "name": "Manual Equivalencia Platzi.pdf",
     "path": "Accesorios y Complementos/Manual Equivalencia Platzi.pdf"
+  },
+  {
+    "id": "1fkNhYLIoRLn_5wSPjKrx7kj7oFdkPb4g",
+    "name": "Plantilla_editable_Utel_Platzi.png",
+    "path": "Accesorios y Complementos/Plantilla_editable_Utel_Platzi.png"
   },
   {
     "id": "1WKwTtatM5cPHjs_xepMIlEA1L6ljy7t8",
@@ -83,6 +83,11 @@
     "id": "1e125oEAiPl4ytkLSA0Xm89w1GnMgszKk",
     "name": "Utel-Mx_Asistencia-medica-WeHealthy_Exito-Comercial_F9.jpg",
     "path": "Accesorios y Complementos/Utel-Mx_Asistencia-medica-WeHealthy_Exito-Comercial_F9.jpg"
+  },
+  {
+    "id": "1nNOxSKsW9PpbLqhrNOiGnb9QS5te_KIE",
+    "name": "UtelUniversidad-ContentLab-Editorial-BrochurePlatzi-Prospectos (1).pdf",
+    "path": "Accesorios y Complementos/UtelUniversidad-ContentLab-Editorial-BrochurePlatzi-Prospectos (1).pdf"
   },
   {
     "id": "1BEo-J6WF2wtcE9ponXUSai6HVIEmT3ws",
@@ -2680,6 +2685,16 @@
     "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/Pedagogía UGC.mov"
   },
   {
+    "id": "1ZFWUIwabqluRCxICkEyHlWokXO7CFXwu",
+    "name": "RVOE.png",
+    "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/RVOE.png"
+  },
+  {
+    "id": "1eho1SLDdD7ULzESKHayJwQtYeKV8oxSk",
+    "name": "USP´s.gif",
+    "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/USP´s.gif"
+  },
+  {
     "id": "1m-2Heph0lziTK2N6H3L30jjkB8wfE8cK",
     "name": "UtelMx_FichaTecnica_ModHibrida_Licenciatura_Pedagogía.pdf",
     "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/UtelMx_FichaTecnica_ModHibrida_Licenciatura_Pedagogía.pdf"
@@ -2725,6 +2740,11 @@
     "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/UtelUniversidad_MX_NuevaCampaña_Medios_Pedagogia_Carrusel_V1_1080x1080-5.png"
   },
   {
+    "id": "1F69RlEkL3YPAWkhisSdTk7a_6rx0I11o",
+    "name": "Utel_Beneficios.png",
+    "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/Utel_Beneficios.png"
+  },
+  {
     "id": "13WGu2e4Drp86RS6kPzKOJjC5Mtaamm_j",
     "name": "Utel_Core_Licenciatura_Pedagogía",
     "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/Utel_Core_Licenciatura_Pedagogía"
@@ -2733,6 +2753,11 @@
     "id": "1sSaxofYo9_usZhO84qRaQ2mv5imtb2DA",
     "name": "UtelMx_FichasTecnicas_Lic_Pedagogía.pdf",
     "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/Utel_FichasTecnicas_Licenciatura_Pedagogía/UtelMx_FichasTecnicas_Lic_Pedagogía.pdf"
+  },
+  {
+    "id": "1X0ShpmKAoF0Z19j4atEfDSDI1mLfeojM",
+    "name": "Utel_Mas que una Lic.png",
+    "path": "Catalogo Programas/Licenciaturas/Licenciatura en Pedagogía/Utel_Mas que una Lic.png"
   },
   {
     "id": "1qFxoW89WfGEAzXKwvwydbtHNMBMgvK_X",
