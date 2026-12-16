@@ -5616,6 +5616,18 @@ function downloadSummary(sec){
   // Build clean printable HTML - no external dependencies
   var secLabel={lic:'Licenciatura',mae:'Maestría',doc:'Doctorado',en:'Ejecutiva',hib:HIB_NAT_SEC==='lic'?'Licenciatura Híbrida':'Maestría Híbrida'}[sec]||'';
 
+  // Jornada y duración para el descargable
+  var _dlJorKey=(function(){
+    if(sec==='lic'||sec==='en'||sec==='hib'){var el=g('ljor');return el?el.value:'intensiva';}
+    if(sec==='mae') return 'maestria';
+    if(sec==='ms')  return 'master';
+    if(sec==='doc') return 'doctorado';
+    return 'intensiva';
+  })();
+  var _dlJorNames={intensiva:'Intensiva',super:'Super Intensiva',completa:'Completa',maestria:'Maestría',master:'Master',doctorado:'Doctorado'};
+  var _dlJorLabel=_dlJorNames[_dlJorKey]||_dlJorKey;
+  var _dlDurStr=(isUNICA||isUVE)?'44 meses (3 años 8 meses)':(isUNAG?'':getDuracion(realSec,_dlJorKey,progName));
+
   // Get data - calculate directly from SEL and table
   var cats=ACCS[realSec];
   var lastRow=tbody.querySelector('tr:last-child');
@@ -5767,6 +5779,8 @@ function downloadSummary(sec){
     +'<div style="font-size:20px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px;word-break:break-word;">'+progName.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' ')+'</div>'
     +'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">'
     +'<span style="display:inline-block;background:#00B140;color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:700">'+secLabel+'</span>'
+    +(_dlJorLabel?'<span style="display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:600">'+_dlJorLabel+'</span>':'')
+    +(_dlDurStr?'<span style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:600">&#9201; '+_dlDurStr+'</span>':'')
     +(sec==='lic' && SEL_EXP['lic'] ? '<span style="display:inline-block;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:700">Con experiencia '+({'seseje':'Ejecutiva','utelj':'Utel Joven','hibrid':'H\u00edbrida'}[SEL_EXP['lic']]||'')+'</span>' : '')
     +(SEL_INICIO[sec]?'<span style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:600">&#128197; Inicio: '+SEL_INICIO[sec]+'</span>':'')
     +(sec==='hib'&&g('hib-sede')&&g('hib-sede').value?'<span style="display:inline-block;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:2px 10px;font-size:10px;font-weight:600">📍 '+g('hib-sede').value+'</span>':'')
