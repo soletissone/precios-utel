@@ -5808,11 +5808,18 @@ function downloadSummary(sec){
     +(accDescCards?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px">'+accDescCards.replace(/margin-bottom:8px/g,'margin-bottom:0')+'</div>':'')
 
 
-    // TOTAL BOX — solo total final
-    +'<div style="background:#1c2d1a;border-radius:10px;padding:12px 18px;color:#fff;margin-bottom:6px">'
-    +'<div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700">'
-    +'<span>Total cuota mensual</span><span>'+finalAmt+'</span></div>'
-    +'</div>'
+    // TOTAL BOX — total final + domiciliación si aplica
+    +(function(){
+      var _domAmt=(_domForPDF>0&&isDomActive())?fmt(Math.round((baseNum+accSum)*(1-_domForPDF/100))):'';
+      return '<div style="background:#1c2d1a;border-radius:10px;padding:12px 18px;color:#fff;margin-bottom:6px">'
+        +'<div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700">'
+        +'<span>Total cuota mensual</span><span>'+finalAmt+'</span></div>'
+        +(_domAmt?'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)">'
+          +'<span style="font-size:12px;font-weight:600;color:#86efac">Con domiciliación ('+_domForPDF+'%)</span>'
+          +'<span style="font-size:19px;font-weight:800;color:#4ade80">'+_domAmt+'</span>'
+          +'</div>':'')
+        +'</div>';
+    })()
 
     // BECA & PRECIO DE LISTA
     +(function(){
